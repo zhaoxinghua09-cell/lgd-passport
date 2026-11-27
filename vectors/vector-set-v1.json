@@ -1,0 +1,436 @@
+{
+  "version": "lepassport-vectors-v1.1",
+  "generated": "2026-11-27",
+  "note": "种子由 sha256(标签) 派生，仅用于向量；公钥可对外。v1.1 补 C1 标识解析与 C6 吊销两条判据。",
+  "keys": {
+    "issuer": {
+      "seed_label": "lepassport-vector/issuer/v1",
+      "seed_hex": "8f9628d7c256f991780f42ac55ffccc219ff3f798d6822466b3b59ba0ffe8df3",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "QJP2ptpxcMQCBBRQ3XoHYKn43tgK5iQzseXbI9ZVn3U"
+      }
+    },
+    "main": {
+      "seed_label": "lepassport-vector/main/v1",
+      "seed_hex": "49744925e9987a58a500a85df5d837819bccfb5d796ed2cf1cad7d2d924c6551",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "3zS7x_skUAcZbAZv4iK9w2BdzlTuAf-SGIfN7XNeWc0"
+      }
+    },
+    "sub": {
+      "seed_label": "lepassport-vector/sub/v1",
+      "seed_hex": "989e30574a1b52cf8a235626477c0853b188b9f37f4d037a63072accec143d36",
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "4sMUhPSe6PKniOmxawEGTQoqf_74jUty1Iaq9MQot6E"
+      }
+    }
+  },
+  "jcs": [
+    {
+      "name": "sorted-keys",
+      "input": {
+        "b": 1,
+        "a": 2
+      },
+      "expected_canonical": "{\"a\":2,\"b\":1}",
+      "sha256": "d3626ac30a87e6f7a6428233b3c68299976865fa5508e4267c5415c76af7a772"
+    },
+    {
+      "name": "utf16-order",
+      "input": {
+        "z": "é",
+        "a": "€",
+        "m": "😀"
+      },
+      "expected_canonical": "{\"a\":\"€\",\"m\":\"😀\",\"z\":\"é\"}",
+      "sha256": "34bcb97d0552b8eb6bc4976a6577c24d536b6a0b6970687bba97548f4584096f"
+    },
+    {
+      "name": "numbers",
+      "input": {
+        "n": 1e+30,
+        "m": -0.0,
+        "k": 4.5,
+        "j": 1e-27
+      },
+      "expected_canonical": "{\"j\":1e-27,\"k\":4.5,\"m\":0,\"n\":1e+30}",
+      "sha256": "46b369e306404b150ceea491a2d91af6264872340602e6c40bd23a6fc4ec0554"
+    },
+    {
+      "name": "nested",
+      "input": {
+        "nested": {
+          "b": [
+            1,
+            2,
+            {
+              "d": null
+            }
+          ],
+          "a": true
+        }
+      },
+      "expected_canonical": "{\"nested\":{\"a\":true,\"b\":[1,2,{\"d\":null}]}}",
+      "sha256": "da816569e30b4014363ef9cf5dac39090f06082188bc7e33bc968f94ad716deb"
+    },
+    {
+      "name": "escapes",
+      "input": {
+        "esc": "引号\"反斜杠\\换行\n制表\t"
+      },
+      "expected_canonical": "{\"esc\":\"引号\\\"反斜杠\\\\换行\\n制表\\t\"}",
+      "sha256": "7280c36d538f09a0a2b86cb4fbf038912f8366939e06bbdffc1d7446fa15a234"
+    },
+    {
+      "name": "empty",
+      "input": {
+        "arr": [],
+        "obj": {}
+      },
+      "expected_canonical": "{\"arr\":[],\"obj\":{}}",
+      "sha256": "7c557880ceed861401b04be6735c9708e326427e072562fd259da6f6a2612b96"
+    },
+    {
+      "name": "bigint",
+      "input": {
+        "big": 9007199254740991,
+        "neg": -42
+      },
+      "expected_canonical": "{\"big\":9007199254740991,\"neg\":-42}",
+      "sha256": "b5d9484c2e90068a52621f3341c586fd7a5e398f737156d3f833b251f824b85a"
+    },
+    {
+      "name": "mixed",
+      "input": {
+        "mix": [
+          0.1,
+          "1",
+          false,
+          null
+        ]
+      },
+      "expected_canonical": "{\"mix\":[0.1,\"1\",false,null]}",
+      "sha256": "2d5353693ebb4c6eff36f04f1595edd08f8ea74f0a72bc2dde473d8d37cf2270"
+    }
+  ],
+  "golden": {
+    "trust": {
+      "issuer.example": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "QJP2ptpxcMQCBBRQ3XoHYKn43tgK5iQzseXbI9ZVn3U"
+      }
+    },
+    "passport": "eyJhbGciOiJFZERTQSIsImtpZCI6Imlzc3Vlci5leGFtcGxlIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9qd2siOnsiY3J2IjoiRWQyNTUxOSIsImt0eSI6Ik9LUCIsIngiOiIzelM3eF9za1VBY1piQVp2NGlLOXcyQmR6bFR1QWYtU0dJZk43WE5lV2MwIn0sImJ1aWxkIjp7ImRpZ2VzdCI6InNoYTI1NjphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sImNvbnRyb2xsZXIiOnsiaWQiOiJvcmc6YWNtZS10cmF2ZWwifSwiZXhwIjoxNzk1NzUzNjAwLCJpYXQiOjE3OTU3NTAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJwcF92ZWN0b3Jfcm9vdF8wMDAxIiwia2V5X3RodW1icHJpbnQiOiJjeGloTVdaR3loLWFtb1daWmY5Vlc1My1LdHAxVFBYcDRkSlI2UlVqUzhVIiwic2NvcGUiOlsicmVhZCIsIndyaXRlIiwicGF5OmJvb2tpbmciXSwic3ViIjoiYWdlbnQ6dHJhdmVsLW1haW4ifQ.4W1mouNqdK3HGHd9OOczrj296y3euCIysRAnQJEX1LFtHSMu4ZLLLwctRMcLF8aJ2APPyx3uVp3ql3JmN-yxAQ",
+    "chain": [
+      "eyJhbGciOiJFZERTQSIsImtpZCI6ImFnZW50OnRyYXZlbC1tYWluIiwidHlwIjoiYWdlbnQtZGVsZWdhdGlvbitqd3QifQ.eyJjaGlsZF9qd2siOnsiY3J2IjoiRWQyNTUxOSIsImt0eSI6Ik9LUCIsIngiOiI0c01VaFBTZTZQS25pT214YXdFR1RRb3FmXzc0alV0eTFJYXE5TVFvdDZFIn0sImV4cCI6MTc5NTc1MTgwMCwiaWF0IjoxNzk1NzUwMDAwLCJpc3MiOiJhZ2VudDp0cmF2ZWwtbWFpbiIsInJvb3RfanRpIjoicHBfdmVjdG9yX3Jvb3RfMDAwMSIsInNjb3BlIjpbInJlYWQiLCJwYXk6Ym9va2luZyJdLCJzdWIiOiJhZ2VudDpib29raW5nLXN1YiJ9.dOYSEYBZijzQeIZiMgwafht3xfiEp0Wj4WPwgwgA5dXZkR2YNRwE-GDHIrxjh44NfM0hAc-4VjZdRd3cMTs2DQ"
+    ],
+    "req": {
+      "Signature-Input": "agent-passport=(\"content-digest\" \"agent-passport\" \"@method\" \"@target-uri\");created=1795750000;expires=1795750300;keyid=\"agent:booking-sub\";alg=\"ed25519\"",
+      "Signature": "agent-passport=:S2ZPAereQRXHoqL210//klR5x73cUAADMn7IGG0E1kVZhiPo6LSmt2cdAeUFjxIm2hgwbyWQbUj+kJjePxi8AQ==:",
+      "content-digest": "sha-256=:UULTxIGgOZavuvKDJQmQFagItXGljIZdX00JNjImP84=:",
+      "agent-passport": "eyJhbGciOiJFZERTQSIsImtpZCI6Imlzc3Vlci5leGFtcGxlIiwidHlwIjoiYWdlbnQtcGFzc3BvcnQrand0In0.eyJhZ2VudF9qd2siOnsiY3J2IjoiRWQyNTUxOSIsImt0eSI6Ik9LUCIsIngiOiIzelM3eF9za1VBY1piQVp2NGlLOXcyQmR6bFR1QWYtU0dJZk43WE5lV2MwIn0sImJ1aWxkIjp7ImRpZ2VzdCI6InNoYTI1NjphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sImNvbnRyb2xsZXIiOnsiaWQiOiJvcmc6YWNtZS10cmF2ZWwifSwiZXhwIjoxNzk1NzUzNjAwLCJpYXQiOjE3OTU3NTAwMDAsImlzcyI6Imh0dHBzOi8vaXNzdWVyLmV4YW1wbGUiLCJqdGkiOiJwcF92ZWN0b3Jfcm9vdF8wMDAxIiwia2V5X3RodW1icHJpbnQiOiJjeGloTVdaR3loLWFtb1daWmY5Vlc1My1LdHAxVFBYcDRkSlI2UlVqUzhVIiwic2NvcGUiOlsicmVhZCIsIndyaXRlIiwicGF5OmJvb2tpbmciXSwic3ViIjoiYWdlbnQ6dHJhdmVsLW1haW4ifQ.4W1mouNqdK3HGHd9OOczrj296y3euCIysRAnQJEX1LFtHSMu4ZLLLwctRMcLF8aJ2APPyx3uVp3ql3JmN-yxAQ",
+      "agent-delegation": "eyJhbGciOiJFZERTQSIsImtpZCI6ImFnZW50OnRyYXZlbC1tYWluIiwidHlwIjoiYWdlbnQtZGVsZWdhdGlvbitqd3QifQ.eyJjaGlsZF9qd2siOnsiY3J2IjoiRWQyNTUxOSIsImt0eSI6Ik9LUCIsIngiOiI0c01VaFBTZTZQS25pT214YXdFR1RRb3FmXzc0alV0eTFJYXE5TVFvdDZFIn0sImV4cCI6MTc5NTc1MTgwMCwiaWF0IjoxNzk1NzUwMDAwLCJpc3MiOiJhZ2VudDp0cmF2ZWwtbWFpbiIsInJvb3RfanRpIjoicHBfdmVjdG9yX3Jvb3RfMDAwMSIsInNjb3BlIjpbInJlYWQiLCJwYXk6Ym9va2luZyJdLCJzdWIiOiJhZ2VudDpib29raW5nLXN1YiJ9.dOYSEYBZijzQeIZiMgwafht3xfiEp0Wj4WPwgwgA5dXZkR2YNRwE-GDHIrxjh44NfM0hAc-4VjZdRd3cMTs2DQ",
+      "keyid": "agent:booking-sub"
+    },
+    "body_b64": "eyJob3RlbCI6ICJILTEyMyIsICJhbW91bnQiOiAiODgwLjAwIn0=",
+    "uri": "https://merchant.example/book",
+    "method": "POST",
+    "now": 1795750000,
+    "root_jti": "pp_vector_root_0001",
+    "expected": {
+      "actor": "agent:booking-sub",
+      "controller": "org:acme-travel",
+      "granted": [
+        "pay:booking",
+        "read"
+      ]
+    }
+  },
+  "negatives": [
+    {
+      "name": "body-tampered",
+      "mutate": "body",
+      "expected_error_code": "CONTENT_DIGEST_MISMATCH"
+    },
+    {
+      "name": "uri-swapped",
+      "mutate": "uri",
+      "expected_error_code": "REQUEST_SIGNATURE_INVALID"
+    },
+    {
+      "name": "method-swapped",
+      "mutate": "method",
+      "expected_error_code": "REQUEST_SIGNATURE_INVALID"
+    },
+    {
+      "name": "controller-tampered",
+      "mutate": "passport_field_controller",
+      "expected_error_code": "SIGNATURE_INVALID"
+    },
+    {
+      "name": "expired-window",
+      "mutate": "now_plus_3600",
+      "expected_error_code": "FRESHNESS_OUT_OF_WINDOW"
+    },
+    {
+      "name": "freshness-600s",
+      "mutate": "window_600",
+      "expected_error_code": "FRESHNESS_WINDOW_EXCEEDED"
+    },
+    {
+      "name": "uncovered-digest",
+      "mutate": "uncovered_digest",
+      "expected_error_code": "COVERAGE_MISSING"
+    },
+    {
+      "name": "keyid-impostor",
+      "mutate": "keyid_main",
+      "expected_error_code": "ACTOR_MISMATCH"
+    },
+    {
+      "name": "alg-none",
+      "mutate": "alg_none",
+      "expected_error_code": "ALG_NOT_ALLOWED"
+    },
+    {
+      "name": "issuer-untrusted",
+      "mutate": "empty_trust",
+      "expected_error_code": "ISSUER_UNTRUSTED"
+    },
+    {
+      "name": "scope-admin",
+      "mutate": "scope_admin",
+      "expected_error_code": "SCOPE_INSUFFICIENT"
+    },
+    {
+      "name": "ident-malformed",
+      "mutate": "ident_malformed",
+      "expected_error_code": "IDENTIFIER_MALFORMED"
+    },
+    {
+      "name": "ident-unresolvable",
+      "mutate": "ident_unresolvable",
+      "expected_error_code": "IDENTIFIER_UNRESOLVABLE"
+    },
+    {
+      "name": "revocation-stale",
+      "mutate": "rev_stale",
+      "expected_error_code": "REVOCATION_STALE"
+    },
+    {
+      "name": "revocation-max-age-loose",
+      "mutate": "rev_loose",
+      "expected_error_code": "REVOCATION_MAX_AGE_TOO_LOOSE"
+    },
+    {
+      "name": "revoked-actor",
+      "mutate": "rev_actor",
+      "expected_error_code": "REVOKED"
+    },
+    {
+      "name": "revoked-root",
+      "mutate": "rev_root",
+      "expected_error_code": "REVOKED"
+    },
+    {
+      "name": "passport-ttl-exceeded",
+      "mutate": "passport_ttl",
+      "expected_error_code": "PASSPORT_TTL_EXCEEDED"
+    },
+    {
+      "name": "key-thumbprint-mismatch",
+      "mutate": "key_thumbprint",
+      "expected_error_code": "KEY_THUMBPRINT_MISMATCH"
+    },
+    {
+      "name": "tsl-revoked",
+      "mutate": "tsl_revoked",
+      "expected_error_code": "REVOKED"
+    },
+    {
+      "name": "tsl-stale",
+      "mutate": "tsl_stale",
+      "expected_error_code": "EXPIRED"
+    }
+  ],
+  "c1": {
+    "judgement": "C1",
+    "grammar": "^([a-z][a-z0-9-]{1,31}):([a-z0-9][a-z0-9._-]{0,63})$",
+    "resolution_method": "local-registry-v1",
+    "registry": {
+      "agent:travel-main": {
+        "subject_type": "agent",
+        "controller": "org:acme-travel"
+      },
+      "agent:booking-sub": {
+        "subject_type": "agent",
+        "controller": "org:acme-travel"
+      },
+      "org:acme-travel": {
+        "subject_type": "org",
+        "controller": "org:acme-travel"
+      }
+    },
+    "expected_field_set": [
+      "controller",
+      "id",
+      "local",
+      "resolution_method",
+      "subject_type"
+    ],
+    "cases": [
+      {
+        "id": "agent:booking-sub",
+        "expect": {
+          "id": "agent:booking-sub",
+          "subject_type": "agent",
+          "local": "booking-sub",
+          "controller": "org:acme-travel",
+          "resolution_method": "local-registry-v1"
+        }
+      },
+      {
+        "id": "org:acme-travel",
+        "expect": {
+          "id": "org:acme-travel",
+          "subject_type": "org",
+          "local": "acme-travel",
+          "controller": "org:acme-travel",
+          "resolution_method": "local-registry-v1"
+        }
+      },
+      {
+        "id": "Agent:Booking",
+        "expected_error_code": "IDENTIFIER_MALFORMED"
+      },
+      {
+        "id": "agent:",
+        "expected_error_code": "IDENTIFIER_MALFORMED"
+      },
+      {
+        "id": "nocolon",
+        "expected_error_code": "IDENTIFIER_MALFORMED"
+      },
+      {
+        "id": "agent:ghost-sub",
+        "expected_error_code": "IDENTIFIER_UNRESOLVABLE"
+      }
+    ]
+  },
+  "c6": {
+    "judgement": "C6",
+    "note": "max_age 表达'该重取了'，exp 表达'到点作废'；混用会让验证方分不清清单过期与主体被撤。",
+    "ceiling": 3600,
+    "trust": {
+      "issuer.example": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "QJP2ptpxcMQCBBRQ3XoHYKn43tgK5iQzseXbI9ZVn3U"
+      }
+    },
+    "lists": {
+      "fresh": "eyJhbGciOiJFZERTQSIsImtpZCI6Imlzc3Vlci5leGFtcGxlIiwidHlwIjoiYWdlbnQtcmV2b2NhdGlvbitqd3QifQ.eyJlbnRyaWVzIjpbImFnZW50OnNvbWVvbmUtZWxzZSJdLCJpc3MiOiJpc3N1ZXIuZXhhbXBsZSIsImlzc3VlZF9hdCI6MTc5NTc1MDAwMCwianRpIjoicmxfdmVjdG9yXzAwMDEiLCJtYXhfYWdlIjo2MDB9.pFNB0VW3t3gFGhdUb6j5Rm6_EdSNWN1HCxlAb7O3JUy-gRD_InF7SnzsC3o7ZyOF7DHko-hFcTPQpwwdcxfBBg",
+      "loose": "eyJhbGciOiJFZERTQSIsImtpZCI6Imlzc3Vlci5leGFtcGxlIiwidHlwIjoiYWdlbnQtcmV2b2NhdGlvbitqd3QifQ.eyJlbnRyaWVzIjpbXSwiaXNzIjoiaXNzdWVyLmV4YW1wbGUiLCJpc3N1ZWRfYXQiOjE3OTU3NTAwMDAsImp0aSI6InJsX3ZlY3Rvcl8wMDAyIiwibWF4X2FnZSI6ODY0MDB9.I6-sLpzAWn4tGDKDZST9OJOzGtqiAzsv7NQG1_D8WjZq2z0u43pdFp9BDM7Qce0Gb94zuJwlFyuJTFo1LQI5Dw"
+    },
+    "evaluation": [
+      {
+        "name": "list-fresh-at-now",
+        "kind": "list",
+        "list": "fresh",
+        "now": 1795750000,
+        "expect": "ok"
+      },
+      {
+        "name": "list-stale-at-plus-900",
+        "kind": "list",
+        "list": "fresh",
+        "now": 1795750900,
+        "expected_error_code": "REVOCATION_STALE"
+      },
+      {
+        "name": "list-max-age-loose",
+        "kind": "list",
+        "list": "loose",
+        "now": 1795750000,
+        "expected_error_code": "REVOCATION_MAX_AGE_TOO_LOOSE"
+      },
+      {
+        "name": "request-with-fresh-list",
+        "kind": "request",
+        "list": "fresh",
+        "expect": "ok"
+      },
+      {
+        "name": "revoked-actor",
+        "kind": "request",
+        "entries": [
+          "agent:booking-sub"
+        ],
+        "expected_error_code": "REVOKED"
+      },
+      {
+        "name": "revoked-root",
+        "kind": "request",
+        "entries": [
+          "pp_vector_root_0001"
+        ],
+        "expected_error_code": "REVOKED"
+      },
+      {
+        "name": "revoked-unrelated",
+        "kind": "request",
+        "entries": [
+          "agent:someone-else"
+        ],
+        "expect": "ok"
+      }
+    ]
+  },
+  "c6tsl": {
+    "judgement": "C6",
+    "note": "draft-le §7 引 draft-ietf-oauth-status-list：status 引用状态清单，缓存不得超 TTL。本块只做解码与判位，不做签发侧策略。",
+    "token": "eyJhbGciOiJFZERTQSIsImtpZCI6Imlzc3Vlci5leGFtcGxlIiwidHlwIjoic3RhdHVzbGlzdCtqd3QifQ.eyJleHAiOjE3OTU3NTA2MDAsImlhdCI6MTc5NTc1MDAwMCwiaXNzIjoiaXNzdWVyLmV4YW1wbGUiLCJzdGF0dXNfbGlzdCI6eyJiaXRzIjoxLCJsc3QiOiJlSndUWUFBQUFDSUFFUSJ9fQ.WyjC5VeiAf4vY4p9rFrPC_81XQPTqmf8ojJrvydQ7wxn8KdgZEX1NHRzP9y2z2MFI5Jy206cdjU4AZCqCHStCw",
+    "trust": {
+      "issuer.example": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "QJP2ptpxcMQCBBRQ3XoHYKn43tgK5iQzseXbI9ZVn3U"
+      }
+    },
+    "bits": 1,
+    "size": 16,
+    "evaluation": [
+      {
+        "name": "tsl-fresh",
+        "kind": "list",
+        "now": 1795750000,
+        "expect": "ok"
+      },
+      {
+        "name": "tsl-stale",
+        "kind": "list",
+        "now": 1795757200,
+        "expected_error_code": "EXPIRED"
+      },
+      {
+        "name": "tsl-bit-valid-2",
+        "kind": "bit",
+        "index": 2,
+        "expect": "ok"
+      },
+      {
+        "name": "tsl-bit-revoked-3",
+        "kind": "bit",
+        "index": 3,
+        "expected_error_code": "REVOKED"
+      }
+    ]
+  }
+}

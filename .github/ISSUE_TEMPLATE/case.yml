@@ -1,0 +1,38 @@
+name: Send a case
+description: A passport, a delegation chain, a revoked chain, or a signed request that this verifier gets wrong — or that it refuses to reproduce
+title: "[case] "
+labels: ["case"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. A case is worth more than a compliment. Three things make a case reproducible; a case without them usually costs a round trip.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you expected, and what happened
+      description: One sentence each. If the verifier rejected something it should accept, or accepted something it should reject, say which rule you think applies.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The command you ran, the input (file, base64 blob or minimal JSON), and the verification instant you used.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: reason
+    attributes:
+      label: Error code or output you got
+      description: Paste the code, not just the message — "fails for the wrong reason" is the failure this project cares about most.
+    validations:
+      required: false
+  - type: input
+    id: env
+    attributes:
+      label: Runtime
+      placeholder: "Python 3.13 / Node 22 / OS"
+    validations:
+      required: false

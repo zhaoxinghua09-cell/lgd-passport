@@ -1,0 +1,30 @@
+{
+  "name": "lepassport",
+  "version": "1.2.0",
+  "description": "Independent Node implementation of an offline agent-passport verifier — the second implementation behind lepassport's cross-check numbers",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "lepassport-ts": "bin/lepassport-ts.mjs"
+  },
+  "files": [
+    "lepassport_ts.mjs",
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent-passport",
+    "agent-identity",
+    "jwt",
+    "rfc9421",
+    "verification",
+    "test-vectors"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhaoxinghua09-cell/lepassport.git"
+  },
+  "author": "Xinghua Zhao (赵兴华)"
+}

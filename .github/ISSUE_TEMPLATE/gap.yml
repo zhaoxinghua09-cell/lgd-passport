@@ -1,0 +1,30 @@
+name: Expose a gap
+description: A rule that is claimed but not really tested, a score that is awarded without evidence, or a claim that reads stronger than the artifacts support
+title: "[gap] "
+labels: ["gap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template exists for the uncomfortable questions, including "your C3 is scored but empty — why". Those are welcome and will be answered in public.
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim you are attacking
+      description: Quote the sentence from README, a vector, an issue or a doc.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it does not hold
+      description: What would have to be true for the claim to hold, and which artifact shows it is not.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What would make it honest
+      description: Withdraw the claim, weaken the wording, add a negative, or state the boundary. "Nothing" is also an acceptable answer.
+    validations:
+      required: false

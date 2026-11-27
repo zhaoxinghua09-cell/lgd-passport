@@ -1,0 +1,37 @@
+name: Report a run
+description: You ran the suite (or part of it) and the reading differs from the published one — or it matches and you want it on record
+title: "[run] "
+labels: ["receipt"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A receipt is credited to whoever ran it. Mine are labelled first-party dry runs; yours will be labelled third-party and named, if you want to be named.
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands, in order
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: readings
+    attributes:
+      label: Readings
+      description: Paste the counts and exit codes. If something failed, paste the output verbatim.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Python, Node, install method (pip / clone)"
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: How you want to be credited
+      placeholder: "name or handle, or 'anonymous'"
+    validations:
+      required: false

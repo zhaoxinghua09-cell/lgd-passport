@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lepassport"
+version = "1.2.0"
+description = "Offline verifier and negative-control vector set for agent passports, delegation chains and signed requests"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Xinghua Zhao" }]
+keywords = ["agent-identity", "agent-passport", "jwt", "rfc9421", "verification", "test-vectors"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Topic :: Security :: Cryptography",
+  "Intended Audience :: Developers",
+]
+dependencies = ["cryptography>=41"]
+urls = { Homepage = "https://github.com/zhaoxinghua09-cell/lepassport" }
+
+[project.scripts]
+lepassport = "lepassport:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["lepassport"]
