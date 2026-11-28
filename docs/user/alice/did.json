@@ -1,0 +1,37 @@
+{
+ "@context": [
+  "https://www.w3.org/ns/did/v1",
+  "https://w3id.org/security/data-integrity/v2",
+  "https://w3id.org/security/multikey/v1"
+ ],
+ "id": "did:wba:zhaoxinghua09-cell.github.io:lgd-passport:user:alice:e1_WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw",
+ "verificationMethod": [
+  {
+   "id": "did:wba:zhaoxinghua09-cell.github.io:lgd-passport:user:alice:e1_WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw#WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw",
+   "type": "Multikey",
+   "controller": "did:wba:zhaoxinghua09-cell.github.io:lgd-passport:user:alice:e1_WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw",
+   "publicKeyMultibase": "z6MksiAhh6wxpJzt8UeGsz7B4iUuvyazQMCHJ2JoDtwy5bjh"
+  }
+ ],
+ "authentication": [
+  "did:wba:zhaoxinghua09-cell.github.io:lgd-passport:user:alice:e1_WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw#WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw"
+ ],
+ "assertionMethod": [
+  "did:wba:zhaoxinghua09-cell.github.io:lgd-passport:user:alice:e1_WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw#WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw"
+ ],
+ "service": [
+  {
+   "id": "did:wba:zhaoxinghua09-cell.github.io:lgd-passport:user:alice:e1_WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw#anp",
+   "type": "ANPMessageService",
+   "serviceEndpoint": "https://github.com/zhaoxinghua09-cell/lgd-passport"
+  }
+ ],
+ "proof": {
+  "type": "DataIntegrityProof",
+  "cryptosuite": "eddsa-jcs-2022",
+  "created": "2026-11-28T12:00:00Z",
+  "proofPurpose": "assertionMethod",
+  "verificationMethod": "did:wba:zhaoxinghua09-cell.github.io:lgd-passport:user:alice:e1_WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw#WIC5ZrPHeItnDA9580qCVoiOF6P7KWTj7JmpB3R1lCw",
+  "proofValue": "z2Cpx2x6C2awsZy1TehxS5Hs21nYLyCuXejJF38Zk83Ztmfy9fN4KN9bPrW6mqdRBw1USdDdthivjVLtR1Z77TVJL"
+ }
+}
