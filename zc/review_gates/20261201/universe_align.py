@@ -28,6 +28,9 @@ def _load(p: Path):
         return None
 
 
+DOMAINS = ("S5", "S6", "S7", "S9")   # 判器 G10 的四个域：universe 只绑 S7，其余只要求分母>0 且写清 scope
+
+
 def diag(row: dict, base: Path, exists=lambda p: True) -> dict:
     g7 = _g(row, "S7")
     uni = row.get("universe")
@@ -46,14 +49,27 @@ def diag(row: dict, base: Path, exists=lambda p: True) -> dict:
     gaps = []
     if not (isinstance(uni, int) and not isinstance(uni, bool) and uni > 0):
         gaps.append("universe 未声明或不是正整数")
-    if not (isinstance(dn, int) and not isinstance(dn, bool) and dn > 0):
-        gaps.append("S7 分母缺失")
     if isinstance(dn, int) and isinstance(ck, int) and dn != ck:
         gaps.append(f"S7 checked({ck}) != denominator({dn})")
-    if len(scope) < MIN_SCOPE:
-        gaps.append("S7 scope 没写清（<6 字）")
     if named is not None and isinstance(dn, int) and named != dn:
         gaps.append(f"S7 证据点名 {named} 条 != 分母 {dn}")
+    # 四域同一判据：分母>0、scope 写清；S7 另须 == universe（universe_ok 后才比）
+    dom = {}
+    for k in DOMAINS:
+        gg = _g(row, k)
+        d, s = gg.get("denominator"), str(gg.get("scope") or gg.get("note") or "").strip()
+        okd = isinstance(d, int) and not isinstance(d, bool) and d > 0
+        oks = len(s) >= MIN_SCOPE
+        ok = okd and oks
+        if k == "S7" and okd and (not (isinstance(uni, int) and uni > 0) or d != uni):
+            ok = False
+        dom[k] = {"denominator": d, "scope_len": len(s), "ok": ok}
+        if not okd:
+            gaps.append(f"{k} 分母缺失或非正整数")
+        elif not oks:
+            gaps.append(f"{k} scope 没写清（<6 字）")
+        elif not ok:
+            gaps.append(f"{k} 分母({d}) != universe({uni})")
 
     propose = None
     if not gaps:
@@ -66,11 +82,14 @@ def diag(row: dict, base: Path, exists=lambda p: True) -> dict:
             "gates.S7.checked": tgt,
             "gates.S7.scope": "核了几条引用（一条一 URL）",
         }
+        for k in ("S5", "S6", "S9"):
+            if not dom[k]["ok"]:
+                propose[f"gates.{k}"] = "此项必须先真跑再写分母，不能靠填数"
         if named is not None and isinstance(tgt, int) and named != tgt:
             propose["_note"] = f"证据里点名 {named} 条，与目标分母 {tgt} 不一致——先核证据再写数"
     return {"id": row.get("id"), "status": row.get("status"), "universe": uni,
             "s7_denominator": dn, "s7_checked": ck, "s7_named": named,
-            "s7_scope_len": len(scope), "s7_evidence": ev or None,
+            "s7_scope_len": len(scope), "s7_evidence": ev or None, "domains": dom,
             "aligned": not gaps, "gaps": gaps, "propose": propose}
 
 
@@ -78,8 +97,11 @@ def selftest() -> int:
     tmp = Path("_u_selftest_dummy.json")
     cases = []
     good = {"id": "A", "status": "sent", "universe": 2,
-            "gates": {"S7": {"verdict": "PASS", "denominator": 2, "checked": 2,
-                             "scope": "核了几条引用（一条一 URL）", "evidence": "s7.json"}}}
+            "gates": {"S5": {"verdict": "PASS", "denominator": 3, "scope": "跑了几条官方套件用例"},
+                      "S6": {"verdict": "PASS", "denominator": 4, "scope": "跑了几家外部 AI 模型"},
+                      "S7": {"verdict": "PASS", "denominator": 2, "checked": 2,
+                             "scope": "核了几条引用（一条一 URL）", "evidence": "s7.json"},
+                      "S9": {"verdict": "PASS", "denominator": 7, "scope": "探了几步外部可及"}}}
     cases.append(("齐套应判对齐", diag(good, Path("."), exists=lambda p: True)["aligned"]))
     bad1 = json.loads(json.dumps(good)); del bad1["universe"]
     cases.append(("未声明 universe 应判缺口", not diag(bad1, Path("."), exists=lambda p: True)["aligned"]))
@@ -92,6 +114,15 @@ def selftest() -> int:
     bad5 = json.loads(json.dumps(good)); bad5["gates"]["S7"]["evidence"] = ""
     # 无证据但分母/checked/universe/scope 齐：G10 这一域可判对齐（链接是否直达由 G7 另行判红）
     cases.append(("无证据但分母齐 → G10 域内对齐", diag(bad5, Path("."), exists=lambda p: True)["aligned"]))
+    # 2026-12-01 新增三条：只修 S7 不够，S5/S6/S9 缺了就仍是缺口（本轮 12→3 的真因）
+    bad6 = json.loads(json.dumps(good)); del bad6["gates"]["S5"]["denominator"]
+    cases.append(("S5 分母缺失 应判缺口", not diag(bad6, Path("."), exists=lambda p: True)["aligned"]))
+    bad7 = json.loads(json.dumps(good)); bad7["gates"]["S9"]["scope"] = ""
+    cases.append(("S9 scope 空缺 应判缺口", not diag(bad7, Path("."), exists=lambda p: True)["aligned"]))
+    bad8 = json.loads(json.dumps(good)); bad8["gates"]["S6"]["denominator"] = 0
+    cases.append(("S6 分母为 0 应判缺口", not diag(bad8, Path("."), exists=lambda p: True)["aligned"]))
+    bad9 = json.loads(json.dumps(good)); del bad9["gates"]["S9"]
+    cases.append(("S9 整门缺失 应判缺口", not diag(bad9, Path("."), exists=lambda p: True)["aligned"]))
     bad = 0
     print("G10 对齐器 · 投毒自测：")
     for n, okc in cases:

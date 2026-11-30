@@ -1,13 +1,13 @@
 {
  "standard": "发布前审查 · 十二门（G1–G12）",
- "generated_at": "2026-12-01T07:21:17",
+ "generated_at": "2026-12-01T07:42:30",
  "judge": {
   "file": "standards_check_v5.py",
   "sha256": "7bba98e8554e564f7a14e0770edb93eb422591c3b36646366fcf6bb8bcf8dbc9"
  },
  "reading": {
   "file": "REQ12_READING_20261201.json",
-  "sha256": "4701c2ec8b90a218fffedeef24c93b2714f13bcd5076c9fd673f5106d2bd0ba2"
+  "sha256": "4381bd3e5f3f122c32b136df94cdd1a3b7f7a1a18a3d8f23bef4c90089f4e52b"
  },
  "totals": {
   "rows": 44,
@@ -331,46 +331,40 @@
   },
   {
    "id": "OUT-20261124-15",
-   "n_green": 9,
+   "n_green": 10,
    "green": false,
    "missing": [
     "G5",
-    "G10",
     "G11"
    ],
    "fix": {
     "G5": "补 S5 + S9 分母>0；S9 证据本体在且不含 owner 三账号",
-    "G10": "声明 universe 并让 S7 分母与之一致",
     "G11": "补专家签字六步 + 产物 sha256 绑定（改产物即失效）"
    }
   },
   {
    "id": "OUT-20261124-16",
-   "n_green": 10,
+   "n_green": 11,
    "green": false,
    "missing": [
-    "G10",
     "G11"
    ],
    "fix": {
-    "G10": "声明 universe 并让 S7 分母与之一致",
     "G11": "补专家签字六步 + 产物 sha256 绑定（改产物即失效）"
    }
   },
   {
    "id": "OUT-20261124-17",
-   "n_green": 8,
+   "n_green": 9,
    "green": false,
    "missing": [
     "G3",
     "G5",
-    "G10",
     "G11"
    ],
    "fix": {
     "G3": "补 S3：含「最好」+ ≥2 行「不如」+ ≥8 条带 URL 竞品 + 证据 60 天内",
     "G5": "补 S5 + S9 分母>0；S9 证据本体在且不含 owner 三账号",
-    "G10": "声明 universe 并让 S7 分母与之一致",
     "G11": "补专家签字六步 + 产物 sha256 绑定（改产物即失效）"
    }
   },

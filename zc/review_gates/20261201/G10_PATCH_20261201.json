@@ -1,0 +1,152 @@
+{
+ "ledger": "D:\\Workbuddy\\发布前审查_20261124_公司机\\外发台账_20261124.json",
+ "backup": "D:\\Workbuddy\\发布前审查_20261124_公司机\\外发台账_20261124.bak_20261201.json",
+ "ledger_sha256_after": "b2c5ce66c6f3298016da517c11fee270485baa6ac4ce112fb61d8d050474b8ce",
+ "changed": [
+  {
+   "id": "OUT-20261124-01",
+   "universe_before": null,
+   "universe_after": 4,
+   "s7_den": 4,
+   "notes": [
+    "S5 非 dict，未动",
+    "补 scope",
+    "补 scope",
+    "S9 非 dict，未动"
+   ]
+  },
+  {
+   "id": "OUT-20261124-04",
+   "universe_before": null,
+   "universe_after": 8,
+   "s7_den": 8,
+   "notes": [
+    "S5 非 dict，未动",
+    "补 scope",
+    "补 scope",
+    "S9 非 dict，未动"
+   ]
+  },
+  {
+   "id": "OUT-20261124-05",
+   "universe_before": null,
+   "universe_after": 2,
+   "s7_den": 2,
+   "notes": [
+    "S5 非 dict，未动",
+    "补 scope",
+    "补 scope",
+    "S9 非 dict，未动"
+   ]
+  },
+  {
+   "id": "OUT-20261124-06",
+   "universe_before": null,
+   "universe_after": 2,
+   "s7_den": 2,
+   "notes": [
+    "S5 非 dict，未动",
+    "补 scope",
+    "补 scope",
+    "S9 非 dict，未动"
+   ]
+  },
+  {
+   "id": "OUT-20261124-07",
+   "universe_before": null,
+   "universe_after": 2,
+   "s7_den": 2,
+   "notes": [
+    "S5 非 dict，未动",
+    "补 scope",
+    "补 scope",
+    "S9 非 dict，未动"
+   ]
+  },
+  {
+   "id": "OUT-20261124-08",
+   "universe_before": null,
+   "universe_after": 2,
+   "s7_den": 2,
+   "notes": [
+    "S5 非 dict，未动",
+    "补 scope",
+    "补 scope",
+    "S9 非 dict，未动"
+   ]
+  },
+  {
+   "id": "OUT-20261124-09",
+   "universe_before": null,
+   "universe_after": 2,
+   "s7_den": 2,
+   "notes": [
+    "S5 非 dict，未动",
+    "补 scope",
+    "补 scope",
+    "S9 非 dict，未动"
+   ]
+  },
+  {
+   "id": "OUT-20261124-10",
+   "universe_before": null,
+   "universe_after": 2,
+   "s7_den": 2,
+   "notes": [
+    "S5 非 dict，未动",
+    "补 scope",
+    "补 scope",
+    "S9 非 dict，未动"
+   ]
+  },
+  {
+   "id": "OUT-20261124-11",
+   "universe_before": null,
+   "universe_after": 2,
+   "s7_den": 2,
+   "notes": [
+    "S5 非 dict，未动",
+    "补 scope",
+    "补 scope",
+    "S9 非 dict，未动"
+   ]
+  },
+  {
+   "id": "OUT-20261124-15",
+   "universe_before": null,
+   "universe_after": 5,
+   "s7_den": 5,
+   "notes": [
+    "补 scope",
+    "补 scope",
+    "补 scope",
+    "补 scope"
+   ]
+  },
+  {
+   "id": "OUT-20261124-16",
+   "universe_before": null,
+   "universe_after": 1,
+   "s7_den": 1,
+   "notes": [
+    "补 scope",
+    "补 scope",
+    "补 scope",
+    "补 scope"
+   ]
+  },
+  {
+   "id": "OUT-20261124-17",
+   "universe_before": null,
+   "universe_after": 3,
+   "s7_den": 3,
+   "notes": [
+    "补 scope",
+    "补 scope",
+    "补 scope",
+    "补 scope"
+   ]
+  }
+ ],
+ "skipped": []
+}
