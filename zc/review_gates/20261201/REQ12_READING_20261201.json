@@ -1,0 +1,1404 @@
+{
+  "standard": "v4",
+  "gates": [
+    {
+      "id": "G1",
+      "name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）"
+    },
+    {
+      "id": "G2",
+      "name": "走流程（S2 L0–L3 + L3 授权原话）"
+    },
+    {
+      "id": "G3",
+      "name": "全面调研（S3，含最好的 + 至少一行不如）"
+    },
+    {
+      "id": "G4",
+      "name": "红队测试（S4，≥1 条打中并已改）"
+    },
+    {
+      "id": "G5",
+      "name": "外人全量实跑（S5 + S9，分母>0）"
+    },
+    {
+      "id": "G6",
+      "name": "外部 AI 全量实跑（S6，与 S1 不同供应商）"
+    },
+    {
+      "id": "G7",
+      "name": "引用可直达（S7，200 + 内容标记，分母>0）"
+    },
+    {
+      "id": "G8",
+      "name": "可视化做到最好（S8，≥3 图、0 外链）"
+    },
+    {
+      "id": "G9",
+      "name": "外部可及（我方 GitHub 资料匿名可 clone / 可读回，rc 全 0）"
+    },
+    {
+      "id": "G10",
+      "name": "全量：分母等于 universe"
+    },
+    {
+      "id": "G11",
+      "name": "专家签字可校验（产物 sha256 绑定）"
+    },
+    {
+      "id": "G12",
+      "name": "GitHub 实跑可复现（commands + 30 天内 + 陌生人）"
+    }
+  ],
+  "rows": [
+    {
+      "id": "QUEUE",
+      "status": "draft",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=NOT RUN(无分母) S10=None S11=None L3=False",
+        "S2=NOT RUN(无分母) auth=False",
+        "S3=NOT RUN 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=NOT RUN(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=NOT RUN(无分母) S9=NOT RUN(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=NOT RUN(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=NOT RUN(无分母) 证据文件=无",
+        "S8=NOT RUN na_reason= viz=None",
+        "无 external_QUEUE.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=pr，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 1
+    },
+    {
+      "id": "QUEUE",
+      "status": "draft",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=NOT RUN(无分母) S10=None S11=None L3=False",
+        "S2=NOT RUN(无分母) auth=False",
+        "S3=NOT RUN 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=NOT RUN(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=NOT RUN(无分母) S9=NOT RUN(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=NOT RUN(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=NOT RUN(无分母) 证据文件=无",
+        "S8=NOT RUN na_reason= viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "QUEUE",
+      "status": "draft",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=NOT RUN(无分母) S10=None S11=None L3=False",
+        "S2=NOT RUN(无分母) auth=False",
+        "S3=NOT RUN 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=NOT RUN(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=NOT RUN(无分母) S9=NOT RUN(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=NOT RUN(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=NOT RUN(无分母) 证据文件=无",
+        "S8=NOT RUN na_reason= viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "QUEUE",
+      "status": "draft",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=NOT RUN(无分母) S10=None S11=None L3=False",
+        "S2=NOT RUN(无分母) auth=False",
+        "S3=NOT RUN 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=NOT RUN(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=NOT RUN(无分母) S9=NOT RUN(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=NOT RUN(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=NOT RUN(无分母) 证据文件=无",
+        "S8=NOT RUN na_reason= viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "OUT-20261124-01",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_nicholas_1835.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 4 条，死链/未命中 0；未给 doc",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 4, 'bytes': 43905, 'title': True, 'aria': 4, '来源': True}",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=8 S7=4 S9=None S7点名=4",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 5
+    },
+    {
+      "id": "OUT-20261124-02",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_content_artamokhov_20261124.txt 与S1异供应商=True 有评审发现=True",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 4, 'bytes': 43905, 'title': True, 'aria': 4, '来源': True}",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=14 S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 4
+    },
+    {
+      "id": "OUT-20261124-03",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model=— 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 4, 'bytes': 43905, 'title': True, 'aria': 4, '来源': True}",
+        "type=repo anonymous=True steps=2 rc0=2 commit=False runner=None collaborator=None clone=None",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "commands=无 30天内=True commit=False 协作者=None"
+      ],
+      "n_green": 1
+    },
+    {
+      "id": "OUT-20261124-04",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_issue30_raw_20261124.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 8 条，死链/未命中 0；未给 doc",
+        "S8=N/A na_reason=评论本身即交付物；其中的表是文本表，无图 viz=None",
+        "type=comment anonymous=True steps=2 rc0=2 commit=False runner=None collaborator=None clone=None",
+        "universe=None S5=None S6=13 S7=8 S9=None S7点名=8",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 5
+    },
+    {
+      "id": "OUT-20261124-05",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_themes28_raw_20261124.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 2 条，死链/未命中 1；未给 doc",
+        "S8=N/A na_reason=指针性短评，无图形交付物 viz=None",
+        "type=comment anonymous=True steps=2 rc0=2 commit=False runner=None collaborator=None clone=None",
+        "universe=None S5=None S6=7 S7=2 S9=None S7点名=2",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 4
+    },
+    {
+      "id": "OUT-20261124-06",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_issue9_raw_20261124.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 2 条，死链/未命中 1；未给 doc",
+        "S8=N/A na_reason=评论文本，无独立可视化交付物；正文自含数字与链接 viz=None",
+        "type=comment anonymous=True steps=2 rc0=2 commit=False runner=None collaborator=None clone=None",
+        "universe=None S5=None S6=5 S7=2 S9=None S7点名=2",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 4
+    },
+    {
+      "id": "OUT-20261124-07",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_hl7_439_raw_20261124.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 2 条，死链/未命中 0；未给 doc",
+        "S8=N/A na_reason=规范措辞建议，无图形交付物 viz=None",
+        "type=comment anonymous=True steps=2 rc0=2 commit=False runner=None collaborator=None clone=None",
+        "universe=None S5=None S6=5 S7=2 S9=None S7点名=2",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 5
+    },
+    {
+      "id": "OUT-20261124-08",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_OUT-20261124-08_1835.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 2 条，死链/未命中 0；未给 doc",
+        "S8=PASS na_reason=邮件正文，无图形交付物；数字与链接写在正文内 viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=11 S7=2 S9=None S7点名=2",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 4
+    },
+    {
+      "id": "OUT-20261124-09",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_OUT-20261124-09_1835.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 2 条，死链/未命中 0；未给 doc",
+        "S8=PASS na_reason=邮件正文，无图形交付物；数字与链接写在正文内 viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=7 S7=2 S9=None S7点名=2",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 4
+    },
+    {
+      "id": "OUT-20261124-10",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_OUT-20261124-10_1835.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 2 条，死链/未命中 0；未给 doc",
+        "S8=PASS na_reason=邮件正文，无图形交付物；数字与链接写在正文内 viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=5 S7=2 S9=None S7点名=2",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 4
+    },
+    {
+      "id": "OUT-20261124-11",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=PASS(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_OUT-20261124-11_1835.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 2 条，死链/未命中 0；未给 doc",
+        "S8=PASS na_reason=邮件正文，无图形交付物；数字与链接写在正文内 viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=8 S7=2 S9=None S7点名=2",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 4
+    },
+    {
+      "id": "OUT-20261124-12",
+      "status": "blocked",
+      "gates": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS S10=BLOCKED S11=BLOCKED L3=False",
+        "S2=PASS auth=True",
+        "S3=PASS 证据=竞品对照_20261124.md 竞品链接=8 不如行=4 近期=True",
+        "S4=PASS 证据=九门结果_20261124.json cases=12 hits=7 fixed=7",
+        "S5=PASS S9=PASS 证据=S9_github_test_20261124.json 有本体=True owner自证=True 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_nicholas_1835.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 4 条，死链/未命中 0；未给 doc",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 4, 'bytes': 44218, 'title': True, 'aria': 4, '来源': True}",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=4 S6=8 S7=4 S9=3 S7点名=4",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 8
+    },
+    {
+      "id": "OUT-20261124-13",
+      "status": "sent",
+      "gates": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=FAIL(无分母) S10=EXEMPT-BY-L3 S11=EXEMPT-BY-L3 L3=True",
+        "S2=PASS auth=True",
+        "S3=PASS 证据=竞品对照_20261124.md 竞品链接=8 不如行=4 近期=True",
+        "S4=PASS 证据=九门结果_20261124.json cases=12 hits=7 fixed=7",
+        "S5=PASS S9=PASS 证据=S9_github_test_20261124.json 有本体=True owner自证=True 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_OUT-20261124-13_1930.txt 与S1异供应商=True 有评审发现=True",
+        "S7 证据为空",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 4, 'bytes': 44218, 'title': True, 'aria': 4, '来源': True}",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=4 S6=7 S7=0 S9=3 S7点名=0",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 7
+    },
+    {
+      "id": "OUT-20261124-14",
+      "status": "sent",
+      "gates": [
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=FAIL(无分母) S10=EXEMPT-BY-L3 S11=EXEMPT-BY-L3 L3=True",
+        "S2=PASS auth=True",
+        "S3=PASS 证据=竞品对照_20261124.md 竞品链接=8 不如行=4 近期=True",
+        "S4=PASS 证据=九门结果_20261124.json cases=12 hits=7 fixed=7",
+        "S5=PASS S9=PASS 证据=S9_github_test_20261124.json 有本体=True owner自证=True 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=S6_OUT-20261124-14_1930.txt 与S1异供应商=True 有评审发现=True",
+        "S7 证据为空",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 4, 'bytes': 44218, 'title': True, 'aria': 4, '来源': True}",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=4 S6=19 S7=0 S9=3 S7点名=0",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 7
+    },
+    {
+      "id": "OUT-20261124-15",
+      "status": "sent",
+      "gates": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS S10=EXEMPT-BY-L3 S11=EXEMPT-BY-L3 L3=True",
+        "S2=PASS auth=True",
+        "S3=PASS 证据=竞品对照_20261124.md 竞品链接=8 不如行=4 近期=True",
+        "S4=PASS 证据=九门结果_20261124.json cases=12 hits=7 fixed=7",
+        "S5=PASS S9=PASS 证据=PR280_comment_posted_20261124.json 有本体=True owner自证=False 不追溯(旧件) 无跑者名（run_by/runner 皆空 ⇒ 自跑，不得记为他证）",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=selfgate_s6_草稿_PR280_reply_20261124.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 5 条，死链/未命中 0；未给 doc",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 6, 'bytes': 9066, 'title': True, 'aria': 6, '来源': True}",
+        "type=github_comment anonymous=True steps=2 rc0=2 commit=False runner=None collaborator=None clone=None",
+        "universe=None S5=5 S6=12 S7=5 S9=3 S7点名=5",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=github_comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 9
+    },
+    {
+      "id": "OUT-20261124-16",
+      "status": "sent",
+      "gates": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS S10=EXEMPT-BY-L3 S11=EXEMPT-BY-L3 L3=True",
+        "S2=PASS auth=True",
+        "S3=PASS 证据=竞品对照_20261124.md 竞品链接=8 不如行=4 近期=True",
+        "S4=PASS 证据=九门结果_20261124.json cases=12 hits=7 fixed=7",
+        "S5=PASS S9=PASS 证据=回信发送记录_补链_20261124.txt 有本体=True owner自证=False 不追溯(旧件)",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=selfgate_s6_草稿_SCITT_补链_20261124.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 1 条，死链/未命中 0；未给 doc",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 4, 'bytes': 44218, 'title': True, 'aria': 4, '来源': True}",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=1 S6=2 S7=1 S9=1 S7点名=1",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 10
+    },
+    {
+      "id": "OUT-20261124-17",
+      "status": "sent",
+      "gates": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS S10=EXEMPT-BY-L3 S11=EXEMPT-BY-L3 L3=True",
+        "S2=PASS auth=True",
+        "S3=PASS 证据=竞品对照_第三轮_20261124.md 竞品链接=7 不如行=1 近期=False",
+        "S4=PASS 证据=九门结果_20261124.json cases=12 hits=7 fixed=7",
+        "S5=PASS S9=PASS 证据=PR280_A_note_posted_20261124.json 有本体=True owner自证=False 不追溯(旧件) 无跑者名（run_by/runner 皆空 ⇒ 自跑，不得记为他证）",
+        "S6=PASS S6_model=deepseek-ai/DeepSeek-V3 (SiliconFlow) 证据=selfgate_s6_草稿_PR280_A步说明_20261124.txt 与S1异供应商=True 有评审发现=True",
+        "S7 json 3 条，死链/未命中 0；未给 doc",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 3, 'bytes': 31564, 'title': True, 'aria': 3, '来源': True}",
+        "type=github_comment anonymous=True steps=2 rc0=2 commit=False runner=None collaborator=None clone=None",
+        "universe=None S5=3 S6=12 S7=3 S9=3 S7点名=3",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=github_comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 8
+    },
+    {
+      "id": "QUEUE",
+      "status": "dropped",
+      "gates": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "QUEUE",
+      "status": "dropped",
+      "gates": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "QUEUE",
+      "status": "dropped",
+      "gates": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "QUEUE",
+      "status": "dropped",
+      "gates": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "QUEUE",
+      "status": "dropped",
+      "gates": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "QUEUE",
+      "status": "dropped",
+      "gates": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "QUEUE",
+      "status": "dropped",
+      "gates": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "OUT-20261126-01",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=N/A(无分母) S10=None S11=None L3=False",
+        "S2=N/A(无分母) auth=True",
+        "S3=N/A 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=N/A(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=N/A(无分母) S9=N/A(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=N/A(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=N/A(无分母) 证据文件=无",
+        "S8=N/A na_reason= viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "OUT-20261126-02",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=N/A(无分母) S10=None S11=None L3=False",
+        "S2=N/A(无分母) auth=True",
+        "S3=N/A 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=N/A(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=N/A(无分母) S9=N/A(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=N/A(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=N/A(无分母) 证据文件=无",
+        "S8=N/A na_reason= viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "OUT-20261126-03",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=N/A(无分母) S10=None S11=None L3=False",
+        "S2=N/A(无分母) auth=True",
+        "S3=N/A 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=N/A(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=N/A(无分母) S9=N/A(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=N/A(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=N/A(无分母) 证据文件=无",
+        "S8=N/A na_reason= viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "OUT-20261126-04",
+      "status": "posted",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=DONE(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model=门禁卡 HTML（0 外链 / 0 script） 证据=无 与S1异供应商=True 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 3, 'bytes': 11869, 'title': True, 'aria': 3, '来源': True}",
+        "无 external_OUT-20261126-04.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=github_comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "OUT-20261126-05",
+      "status": "posted",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=DONE(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model=门禁卡 HTML（0 外链 / 0 script） 证据=无 与S1异供应商=True 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 3, 'bytes': 11869, 'title': True, 'aria': 3, '来源': True}",
+        "无 external_OUT-20261126-05.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=github_comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "OUT-20261126-06",
+      "status": "posted",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=DONE(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model=门禁卡 HTML（0 外链 / 0 script） 证据=无 与S1异供应商=True 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 3, 'bytes': 11869, 'title': True, 'aria': 3, '来源': True}",
+        "无 external_OUT-20261126-06.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=github_comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "OUT-20261126-07",
+      "status": "posted",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=DONE(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model=门禁卡 HTML（0 外链 / 0 script） 证据=无 与S1异供应商=True 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 3, 'bytes': 11869, 'title': True, 'aria': 3, '来源': True}",
+        "无 external_OUT-20261126-07.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=github_comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "OUT-20261126-08",
+      "status": "posted",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=PASS(无分母) S10=None S11=None L3=False",
+        "S2=PASS(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=DONE(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model=门禁卡 HTML（0 外链 / 0 script） 证据=无 与S1异供应商=True 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz={'external': 0, 'svg': 3, 'bytes': 11869, 'title': True, 'aria': 3, '来源': True}",
+        "无 external_OUT-20261126-08.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=github_comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "OUT-20261126-09",
+      "status": "draft",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=NOT RUN(无分母) S10=None S11=None L3=False",
+        "S2=NOT RUN(无分母) auth=True",
+        "S3=NOT RUN 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=NOT RUN(无分母) S9=NOT RUN(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS_BY_S8B na_reason= viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 3
+    },
+    {
+      "id": "OUT-20261127-01",
+      "status": "draft",
+      "gates": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        true,
+        true,
+        null,
+        null,
+        null,
+        null
+      ],
+      "reasons": [
+        "N/A（inquiry）：v15 §十七：问路信非对外主张件，不设独立专家签字位；对方一回话即转正式提交件",
+        "N/A（inquiry）：问路信不走 L0–L3 分级，发送允许由 authorization 字段单独承",
+        "N/A（inquiry）：问路信不含竞品对照与优劣主张（v15 §十七：本类只求通道，G3 随 G1 同录",
+        "N/A（inquiry）：问路信无对外结论可攻，红队已在上一轮对同一稿跑过（8 例打中 6），此处不重复记",
+        "N/A（inquiry）：问路信不分发陌生人实跑：此时还没有可被外人复跑的对外结论",
+        "N/A（inquiry）：外部 AI 审已在同一稿跑过（30 条处置），但审的是 mail-draft 版",
+        "S7 json 2 条，死链/未命中 0；doc链=2 实测=2 未测=0",
+        "S8=PASS_BY_S8B na_reason= viz={'external': 0, 'svg': 3, 'bytes': 7624, 'title': True, 'aria': 3, '来源': True}",
+        "N/A（inquiry）：非 GitHub 物件，无匿名 clone 可跑",
+        "N/A（inquiry）：本件不含全量主张，无 universe 可声明",
+        "N/A（inquiry）：无专家签字，故无签字可校验；与 G1 同进同退",
+        "N/A（inquiry）：非 GitHub 仓库物件，无 commands/commit 可跑"
+      ],
+      "n_green": 12
+    },
+    {
+      "id": "OUT-20261127-02",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=NOT RUN(无分母) S10=None S11=None L3=False",
+        "S2=None(无分母) auth=True",
+        "S3=NOT RUN 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PENDING_THIRD_PARTY(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=None(无分母) S9=NOT RUN(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz=None",
+        "无 external_OUT-20261127-02.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=issue，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 1
+    },
+    {
+      "id": "OUT-20261127-03",
+      "status": "draft",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=FAIL(无独立专家身份，同上件裁定)(无分母) S10=None S11=None L3=False",
+        "S2=None(无分母) auth=True",
+        "S3=PASS 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=PASS(无分母) S9=NOT RUN(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model=deepseek-ai/DeepSeek-V3 证据=无 与S1异供应商=True 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz=None",
+        "EXEMPT：非 GitHub 交付（邮件），外部可及不适用",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=email，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 2
+    },
+    {
+      "id": "OUT-20261127-04",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=NOT RUN(无分母) S10=None S11=None L3=False",
+        "S2=None(无分母) auth=True",
+        "S3=NOT RUN 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PUSHED_BY_OWNER(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=None(无分母) S9=NOT RUN(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz=None",
+        "无 external_OUT-20261127-04.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=issue，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 1
+    },
+    {
+      "id": "OUT-20261127-05",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=NOT RUN(无分母) S10=None S11=None L3=False",
+        "S2=None(无分母) auth=True",
+        "S3=NOT RUN 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PUSHED_BY_OWNER(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=None(无分母) S9=NOT RUN(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz=None",
+        "无 external_OUT-20261127-05.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=comment，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 1
+    },
+    {
+      "id": "OUT-20261127-06",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=NOT RUN(无分母) S10=None S11=None L3=False",
+        "S2=None(无分母) auth=True",
+        "S3=NOT RUN 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(本地四套 exit 0)(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=None(无分母) S9=PENDING_THIRD_PARTY(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz=None",
+        "无 external_OUT-20261127-06.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=release，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 1
+    },
+    {
+      "id": "OUT-20261127-07",
+      "status": "sent",
+      "gates": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reasons": [
+        "S1=NOT RUN(无分母) S10=None S11=None L3=False",
+        "S2=None(无分母) auth=True",
+        "S3=NOT RUN 证据=无 竞品链接=0 不如行=0 近期=False",
+        "S4=PASS(本地四套 exit 0；bundle 克隆后 selftest 30/30)(无分母) 证据=无 cases=0 hits=0 fixed=0",
+        "S5=None(无分母) S9=PENDING_THIRD_PARTY(无分母) 证据=无 有本体=False owner自证=False 不追溯(旧件)",
+        "S6=PASS(无分母) S6_model= 证据=无 与S1异供应商=False 有评审发现=False",
+        "S7=PASS(无分母) 证据文件=无",
+        "S8=PASS na_reason= viz=None",
+        "无 external_OUT-20261127-07.json（外部可及未实测）",
+        "universe=None S5=None S6=None S7=None S9=None 未点名",
+        "签名件=无 reviewer=None 独立=None 六步=0/6 日期=False 产物=0 变=0 缺=0",
+        "EXEMPT：type=release，非 GitHub 仓库物件，G12 不适用"
+      ],
+      "n_green": 1
+    }
+  ],
+  "sent": 24,
+  "fully": 0
+}
