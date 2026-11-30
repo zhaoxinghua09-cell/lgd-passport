@@ -1,0 +1,521 @@
+{
+ "ledger": "D:\\Workbuddy\\发布前审查_20261124_公司机\\外发台账_20261124.json",
+ "rows": [
+  {
+   "id": "OUT-20261124-01",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 4,
+   "s7_checked": 4,
+   "s7_named": 4,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_nicholas_1835.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 4,
+    "gates.S7.denominator": 4,
+    "gates.S7.checked": 4,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-02",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": null,
+   "s7_checked": null,
+   "s7_named": null,
+   "s7_scope_len": 0,
+   "s7_evidence": null,
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-03",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": null,
+   "s7_checked": null,
+   "s7_named": null,
+   "s7_scope_len": 0,
+   "s7_evidence": null,
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-04",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 8,
+   "s7_checked": 8,
+   "s7_named": 8,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_issue30_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 8,
+    "gates.S7.denominator": 8,
+    "gates.S7.checked": 8,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-05",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 2,
+   "s7_checked": 2,
+   "s7_named": 2,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_themes28_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 2,
+    "gates.S7.denominator": 2,
+    "gates.S7.checked": 2,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-06",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 2,
+   "s7_checked": 2,
+   "s7_named": 2,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_issue9_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 2,
+    "gates.S7.denominator": 2,
+    "gates.S7.checked": 2,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-07",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 2,
+   "s7_checked": 2,
+   "s7_named": 2,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_hl7_439_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 2,
+    "gates.S7.denominator": 2,
+    "gates.S7.checked": 2,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-08",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 2,
+   "s7_checked": 2,
+   "s7_named": 2,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_replies_1835_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 2,
+    "gates.S7.denominator": 2,
+    "gates.S7.checked": 2,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-09",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 2,
+   "s7_checked": 2,
+   "s7_named": 2,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_replies_1835_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 2,
+    "gates.S7.denominator": 2,
+    "gates.S7.checked": 2,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-10",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 2,
+   "s7_checked": 2,
+   "s7_named": 2,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_replies_1835_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 2,
+    "gates.S7.denominator": 2,
+    "gates.S7.checked": 2,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-11",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 2,
+   "s7_checked": 2,
+   "s7_named": 2,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_replies_1835_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 2,
+    "gates.S7.denominator": 2,
+    "gates.S7.checked": 2,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-13",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 0,
+   "s7_checked": 0,
+   "s7_named": 0,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_two_items_1930.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-14",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 0,
+   "s7_checked": 0,
+   "s7_named": 0,
+   "s7_scope_len": 0,
+   "s7_evidence": "S7_two_items_1930.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-15",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 5,
+   "s7_checked": 5,
+   "s7_named": 5,
+   "s7_scope_len": 0,
+   "s7_evidence": "selfgate_s7_草稿_PR280_reply_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 5,
+    "gates.S7.denominator": 5,
+    "gates.S7.checked": 5,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-16",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 1,
+   "s7_checked": 1,
+   "s7_named": 1,
+   "s7_scope_len": 0,
+   "s7_evidence": "selfgate_s7_草稿_SCITT_补链_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 1,
+    "gates.S7.denominator": 1,
+    "gates.S7.checked": 1,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261124-17",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": 3,
+   "s7_checked": 3,
+   "s7_named": 3,
+   "s7_scope_len": 0,
+   "s7_evidence": "selfgate_s7_草稿_PR280_A步说明_20261124.json",
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": 3,
+    "gates.S7.denominator": 3,
+    "gates.S7.checked": 3,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261126-01",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": null,
+   "s7_checked": null,
+   "s7_named": null,
+   "s7_scope_len": 0,
+   "s7_evidence": null,
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261126-02",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": null,
+   "s7_checked": null,
+   "s7_named": null,
+   "s7_scope_len": 0,
+   "s7_evidence": null,
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261126-03",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": null,
+   "s7_checked": null,
+   "s7_named": null,
+   "s7_scope_len": 0,
+   "s7_evidence": null,
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261127-02",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": null,
+   "s7_checked": null,
+   "s7_named": null,
+   "s7_scope_len": 0,
+   "s7_evidence": null,
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261127-04",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": null,
+   "s7_checked": null,
+   "s7_named": null,
+   "s7_scope_len": 0,
+   "s7_evidence": null,
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261127-05",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": null,
+   "s7_checked": null,
+   "s7_named": null,
+   "s7_scope_len": 0,
+   "s7_evidence": null,
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261127-06",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": null,
+   "s7_checked": null,
+   "s7_named": null,
+   "s7_scope_len": 0,
+   "s7_evidence": null,
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  },
+  {
+   "id": "OUT-20261127-07",
+   "status": "sent",
+   "universe": null,
+   "s7_denominator": null,
+   "s7_checked": null,
+   "s7_named": null,
+   "s7_scope_len": 0,
+   "s7_evidence": null,
+   "aligned": false,
+   "gaps": [
+    "universe 未声明或不是正整数",
+    "S7 分母缺失",
+    "S7 scope 没写清（<6 字）"
+   ],
+   "propose": {
+    "universe": null,
+    "gates.S7.denominator": null,
+    "gates.S7.checked": null,
+    "gates.S7.scope": "核了几条引用（一条一 URL）"
+   }
+  }
+ ]
+}

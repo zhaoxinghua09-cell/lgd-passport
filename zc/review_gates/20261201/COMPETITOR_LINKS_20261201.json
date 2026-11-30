@@ -89,5 +89,45 @@
   "status": 200,
   "content_matched": true,
   "bytes": 163321
+ },
+ {
+  "url": "https://docs.sigstore.dev/",
+  "token": "Sigstore",
+  "round": 2,
+  "status": 200,
+  "content_matched": true,
+  "bytes": 49166
+ },
+ {
+  "url": "https://sigstore.github.io/sigstore-python/policy/",
+  "token": "Verification",
+  "round": 2,
+  "status": 200,
+  "content_matched": true,
+  "bytes": 39664
+ },
+ {
+  "url": "https://spiffe.io/spire/",
+  "token": "SPIRE",
+  "round": 2,
+  "status": 200,
+  "content_matched": true,
+  "bytes": 39111
+ },
+ {
+  "url": "https://spiffe.io/docs/latest/spiffe-about/ecosystem/",
+  "token": "SPIFFE",
+  "round": 2,
+  "status": 200,
+  "content_matched": true,
+  "bytes": 32699
+ },
+ {
+  "url": "https://www.cncf.io/blog/2021/08/17/open-sourcing-the-spiffe-spire-security-audit/",
+  "token": "audit",
+  "round": 2,
+  "status": 200,
+  "content_matched": true,
+  "bytes": 150417
  }
 ]
