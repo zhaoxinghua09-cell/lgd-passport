@@ -41,6 +41,31 @@ node js/lgd_passport_ts.mjs checkdata vectors/vector-set-v1.json
 python vectors/check_vectors.py         # 43 checks out of the vector set
 ```
 
+## The transparency-service side, in one command
+
+Separate from the passport verifier, and much smaller to try. A second package in `ts_side/` implements the issuing half of the SCITT architecture — RFC 9162 Merkle tree, signed tree heads and consistency proofs, RFC 9942 receipts, RFC 9943 statements — and then lets other people's code judge the bytes.
+
+```bash
+# ts_side-20261205b.zip  (48 files, sha256 6e1af50a44a0a247ee0175d6af9be67e63ca0becab72faadbf9fc6ce6acd2f2d)
+unzip ts_side-20261205b.zip && cd ts_side && python run_all.py
+```
+
+Fifteen checks, about a minute, Python 3.12+; four are reported as **skipped** rather than passed when Go is absent. Each check is its own process, its own output directory, and prints one `RESULT` line; `_reproduce_work/report.json` records every script's sha256 next to its verdict.
+
+| group | what it actually tests |
+|---|---|
+| issuing | receipts against the tree they claim to cover; a 65,536-leaf run with 2,048 honest receipts accepted and 256 forged ones rejected |
+| proofs | 36 consistency proofs across `(2 ≤ n ≤ 9, first < n)`, subproof edge cases, size forgery refused |
+| rules, read line by line | C2SP `tlog-checkpoint` / `tlog-cosignature` v1.1.0 — 17 named refusals (`size-leading-zero`, `base64-not-canonical`, `extension-control-char`, `duplicate-signature`, …) |
+| somebody else's code | `golang.org/x/mod/sumdb/note`, `transparency-dev/formats`, `transparency-dev/merkle`, `transparency-dev/witness`, all unmodified |
+
+Two findings came out of the cross-implementation group, both filed rather than asserted:
+
+- **`tree_size` is not authenticated** in an RFC 9942 receipt: `root` sits in the payload, `tree_size` and `leaf_index` sit in the unprotected header. A five-leaf receipt relabelled 6, 7, or 8 still verifies. At `n = 2^k` every index accepts `size + 1`, because the inclusion loop ends when the path is exhausted rather than when the size is. `size_binding.py` carries the two-line fix that closes it, and the Go library reproduces the same acceptance.
+- **Two cosignature forms exist in practice.** `transparency-dev/witness` co-signs with `note.Signer.Sign`, producing a 68-byte `0x01` signature; `tlog-cosignature` v1.1.0 describes a 72-byte `0x04` signature with an 8-byte timestamp inside the signed message. Both verify under their own convention, so a verifier implementing one and a witness emitting the other disagree silently. Asked at [C2SP/C2SP#407](https://github.com/C2SP/C2SP/issues/407) and [transparency-dev/witness#652](https://github.com/transparency-dev/witness/issues/652).
+
+The attestation item on the conformance map stays **open**: there is no TEE on these machines. What exists is `attest.py`, a verifier with an empty trust store, which refuses an absent bundle, a quote that declares itself simulated, and a quote not bound to this statement and this nonce — so the item is open with a test that fails instead of a blank.
+
 ## What it verifies
 
 | Area | What is checked | Failure code (sample) |
