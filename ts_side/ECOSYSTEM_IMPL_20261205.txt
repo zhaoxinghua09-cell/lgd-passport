@@ -1,0 +1,39 @@
+C2SP ECOSYSTEM IMPLEMENTATIONS — 2026-12-05
+Host: Linux 6.6.95.bck.4-rc6-amd64; go version go1.23.0 linux/amd64
+Judges (neither written nor patched by us):
+  github.com/transparency-dev/formats v0.1.1 — log.ParseCheckpoint, shipped by the C2SP authors
+  github.com/transparency-dev/merkle  v0.0.2 — proof.VerifyConsistency (RFC 6962)
+Command: cd ts_side/interop_ecosystem && bash run.sh
+
+  our checkpoint, parsed and verified                  size=9                   ok
+  same note under a different origin                   rejected                 ok
+  same note, a stranger's key                          rejected                 ok
+
+github.com/transparency-dev/merkle — VerifyConsistency over 36 pairs
+  36 pairs (size1<size2<=9)                            failed=0                 ok
+  one proof node flipped                               rejected                 ok
+
+ECOSYSTEM RESULT fails=0
+
+Interpretation
+  The Go note library said our signature was good. That was one question. These two are the harder
+  ones: whether the checkpoint parser the spec authors ship accepts our note as a checkpoint at all,
+  and whether our consistency proofs convince a verifier written by someone who has never read our
+  code.
+
+  formats/log: accepted the checkpoint, agreeing on size 9, and refused it under a different origin
+  and under a stranger's key. The origin check matters because 'aee.example/log' is inside the key
+  name — a note that parses but is claimed for another log is the exact substitution a checkpoint is
+  supposed to prevent.
+
+  merkle: all thirty-six consistency pairs from size1<size2<=9 verified against our own proofs and
+  our own roots, and flipping one node of one proof made it fail. Our own verifier already said yes;
+  this is a second one saying yes for its own reasons.
+
+  What this still is not: a log. No tree is being appended to by anyone but us, no witness daemon has
+  co-signed, and no third party asked us for a proof. The strongest true sentence is now: our
+  checkpoint and our proofs are accepted by the C2SP ecosystem's own code, on its own terms, without
+  an account, an email, or a favour.
+
+  The one thing no amount of code will settle remains unsettled: whether a person outside this
+  project ever reads it.
