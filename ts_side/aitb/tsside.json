@@ -1,0 +1,16 @@
+{
+ "name": "tsside",
+ "title": "签发端三件：字节是发出去的那批，且三个自测都不许蒙对",
+ "profile": "gate",
+ "notes": "五项各自可独立推翻：①六个文件的 sha256 等于发布时记下的值（换一个字节就红）；②签发端正证/负控/尺寸扫描 fails=0；③签名树头 + 一致性证明 fails=0（含 36 对 (m,n) 之外的两条正例）；④见证方 6 正 8 负 fails=0，含 equivocation/no-consistency/stale-claim 三种拒绝；⑤签发端自测在本机缺 reader 时记 SKIPPED 而不是 PASS——跳过不算通过。反照（改一个字节应红）见 tsside_neg。",
+ "checks": [
+  {"id": "tsside.files", "type": "cmd", "cwd": "${AITB_DIR}", "timeout": 60,
+   "cmd": "python tools/tsside_check.py files", "expect": "FILES OK n=6"},
+  {"id": "tsside.checkpoint", "type": "cmd", "cwd": "${AITB_DIR}", "timeout": 180,
+   "cmd": "python tools/tsside_check.py checkpoint", "expect": "CHECKPOINT RESULT fails=0"},
+  {"id": "tsside.witness", "type": "cmd", "cwd": "${AITB_DIR}", "timeout": 180,
+   "cmd": "python tools/tsside_check.py witness", "expect": "WITNESS RESULT fails=0"},
+  {"id": "tsside.issuer_or_skip", "type": "cmd", "cwd": "${AITB_DIR}", "timeout": 240,
+   "cmd": "python tools/tsside_check.py issuer", "expect": "ISSUER RESULT fails=0"}
+ ]
+}
