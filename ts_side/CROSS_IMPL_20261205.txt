@@ -1,0 +1,49 @@
+CROSS-IMPLEMENTATION CHECK — 2026-12-05
+Host: Linux 6.6.95.bck.4-rc6-amd64; go version go1.23.0 linux/amd64
+Second implementation: golang.org/x/mod/sumdb/note v0.43.0 (Google; the signed-note code used by
+  the Go module proxy and by Certificate Transparency tooling). Not written by us, not patched by us.
+Command: cd ts_side/interop_go && bash run.sh
+
+== direction 1: our checkpoint, judged by Go
+Go: golang.org/x/mod/sumdb/note — an implementation we did not write
+Go: accepted our verifier key aee.example/log+a123003b+AcNbN9+B6Mg5icnKZ7V+YCeoS+QCYRTJ76x69A/v+3yA
+
+  our log-signed checkpoint                          accepted   ok
+  one byte changed in the root                       rejected   ok
+  Go signs our body with its own key                 signed     ok
+  Go opens what Go signed                            accepted   ok
+
+
+== direction 2: Go's note, judged by our reader
+our reader against a note signed by golang.org/x/mod/sumdb/note
+  Go's note parses under our rules                   size=7                 ok
+  the signing name is the one in the vkey            cosigner.example/go    ok
+  our reader verifies Go's signature                 ok                     ok
+  our key id equals Go's key hash                    2b6075e6               ok
+  size edited to 8                                   signature-invalid      ok
+  a different key                                    key-id-mismatch        ok
+
+ROUNDTRIP RESULT fails=0
+
+Interpretation
+  Yesterday the claim was that we read the spec the way the spec reads itself. That is still only
+  a claim about reading. This is the first time a second implementation said yes on its own terms.
+  Go accepted our checkpoint without knowing who wrote it: it re-derived the key hash from the name
+  and the key, checked the Ed25519 signature over the text, and returned the text. It rejected the
+  same note with one byte of the root changed.
+
+  The reverse direction matters as much. Go generated a key, signed our body with it, and our reader
+  verified that signature, computed the same key id Go computed (2b6075e6 here, different every run
+  because the key is fresh), and refused the note when the size was edited or the key swapped. Two
+  implementations agreeing on a key id is what 'same convention' means in bytes rather than words.
+
+  What this is not: a live log, or a live witness. No network endpoint accepted a checkpoint from us,
+  and nothing here shows that transparency-dev/witness — the Go witness daemon, a different program
+  from the note library — would co-sign. It shows that the artifact we sign is readable by the
+  ecosystem's most widely used signed-note code, which is a smaller claim than interoperation and a
+  much larger one than 'C2SP-shaped'.
+
+  The witness daemon itself is the next thing that could be built here without asking anyone: it is
+  Go, it reads notes, and it can be run against a local log. That was not done in this session.
+
+Ledger: OUT-20261205-07. Gate: AITB tsside 5/5 strict at runs\20261205T003307_tsside (the Go check lives in its own preset tsside_go, which this machine has no toolchain for).
