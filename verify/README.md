@@ -28,3 +28,16 @@ Expected: `RESULT clean=true doctored_caught=true wrong_hash_caught=true` and
 
 `test_page.mjs` runs the `<script>` taken from `check-kit.html` itself, so it tests what ships rather
 than a copy. `core.js` is the same code, kept separate so it can be unit-tested.
+
+## Check the timestamp with OpenSSL, not with our code
+
+```
+openssl ts -verify -in expectations.tsr -data EXPECTATIONS_FROZEN.json \
+  -CAfile /etc/ssl/certs/ca-certificates.crt
+```
+
+prints `Verification: OK` on Debian/Ubuntu, and fails with `message imprint mismatch` if a single
+byte of the frozen file changes. The kit ships the signer certificate (`tsa_cacert.pem`) but not its
+issuers, so `-CAfile tsa_cacert.pem` alone returns `unable to get issuer certificate`; either use the
+system store, or pass `verify/sectigo-tsa-chain.pem` with `-untrusted`. The chain there is
+Sectigo Public Time Stamping Signer R37 -> CA R41 -> Root R46, fetched from Sectigo's AIA.
