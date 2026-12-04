@@ -67,7 +67,7 @@ def make_note(origin, service):
     size = len(service.entries)
     root = mth(service.leaf_hashes)
     body = note_body(origin, size, root)
-    return body + "\n" + sign_note_body(body, service.key, b"log.example"), size, root
+    return body + "\n" + sign_note_body(body, service.key, origin), size, root
 
 
 def split_note(note):
@@ -87,8 +87,14 @@ def parse_sig_line(line):
     return name.encode(), raw[:4], raw[4:]
 
 
-def verify_log_signature(body, sig_lines, log_pub_hex, log_name=b"log.example"):
+def verify_log_signature(body, sig_lines, log_pub_hex, log_name=None):
+    """Ed25519 log signature: over the note text, no timestamp, key id type 0x01.
+
+    tlog-checkpoint says the key name SHOULD be the log origin, so origin is the default.
+    """
     pub = bytes.fromhex(log_pub_hex)
+    if log_name is None:
+        log_name = body.splitlines()[0].encode()
     want = key_id(log_name, SIG_TYPE_LOG, pub)
     for line in sig_lines:
         try:
@@ -169,7 +175,7 @@ def verify_witnessed(note, log_pub_hex, witness_pubs, quorum, origin, now=NOW):
     lines = body.splitlines()
     if len(lines) < 3 or lines[0].encode() != origin:
         return False, "origin-mismatch"
-    if not verify_log_signature(body, sig_lines, log_pub_hex):
+    if not verify_log_signature(body, sig_lines, log_pub_hex, origin):
         return False, "log-signature-invalid"
 
     trusted = {}
