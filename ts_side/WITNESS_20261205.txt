@@ -1,0 +1,56 @@
+WITNESS — 2026-12-05
+Host: Linux 6.6.95.bck.4-rc6-amd64; python 3.12.11
+Command: /tmp/clean39/bin/python ts_side/witness.py
+
+witness selftest — C2SP cosignatures, and the three refusals
+
+== positive
+  witness 1 cosigns head(4)                  ok       ok
+  witness 2 cosigns head(4)                  ok       ok
+  witness 1 cosigns head(5) after proof      ok       ok
+  witness 2 cosigns head(5) after proof      ok       ok
+  client: 1-of-1 quorum                      ok       ok
+  client: 2-of-2 quorum on head(5)           ok       ok
+
+== negative: what a log cannot do for itself
+  head with no cosignature                   ok       cosignature-absent
+  size edited after signing                  ok       log-signature-invalid
+  second head at size 4, different root      ok       equivocation-detected
+  larger head, inconsistent root             ok       no-consistency
+  smaller head after a larger one            ok       stale-claim
+  2-of-2 with one cosignature                ok       quorum-not-met
+  cosignature by an untrusted witness        ok       cosignature-absent
+  cosignature dated in the future            ok       cosignature-bad-timestamp
+
+== what a witness buys, and what it does not
+  A log can sign two histories. A witness that keeps the last head per origin, checks
+  consistency before countersigning, and refuses a conflicting head at the same size,
+  cannot be made to sign both. A client that requires a quorum of witnesses it chose
+  is no longer taking the log's word for it.
+
+  Not solved here: gossip (a reader who never talks to witness-1 does not learn what
+  witness-1 saw), witness availability, and the uncomfortable arithmetic that a quorum
+  of witnesses run by one operator is one witness with extra steps.
+
+RESULT fails=0
+
+Interpretation
+  The head from this morning was signed by the log. A log can sign two histories, so that head
+  settles nothing against a log that chooses to misbehave; it only binds the log to what it said.
+  A witness is the smallest thing that does settle something: an independent party that keeps
+  the last head it saw, verifies the new one extends it, and countersigns only then.
+
+  The three refusals are the substance, not the encoding: a second head at a size already
+  witnessed with a different root (equivocation), a larger head that is not an extension
+  (no-consistency), a smaller head after a larger one (stale-claim). A log cannot make a witness
+  do any of those, which is exactly why the check has to live outside the log.
+
+  The encoding is the published C2SP one: signed-note body, log line 0x01, cosignature line
+  0x04, message cosignature/v1 + time + body, 72-byte payload. It was written from the published
+  description and has NOT been run against transparency-dev/witness or any live witness. Until
+  someone does that, 'C2SP-shaped' is the honest description, not 'C2SP-compatible'.
+
+  Not solved: gossip. A reader who never talks to witness-1 never learns what witness-1 saw, so
+  split view is detectable by the witnesses and not by a stranger. Also unsolved: witness
+  availability, and the arithmetic that a quorum of witnesses run by one operator is one
+  witness with extra steps — which is the same weakness this whole campaign keeps failing on.
