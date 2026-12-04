@@ -1,0 +1,50 @@
+CORPUS SELF-ANSWER — 2026-12-05
+
+  Command: python ts_side/corpus_check.py --verbose
+  Corpus : agent-evidence-vectors 0.39.0, suite vectors-admission (22 members, 5 accept / 17 reject)
+  Reader : ts_side/readers/aee_admission_reader.py (ours; no upstream code imported)
+
+  v0016026d00a9abac  reject  match         threshold widened with the row rule left unsaid
+  v19097d16485fbe17  reject  match         a demanded class the run did not assess
+  v1fb3c3b3044536a3  reject  match         the observation key pinned and nothing else
+  v302c18a1952eeabd  reject  match         every anchor pinned, no observation key
+  v36c2505763687a91  reject  match         an artifact-only pass_indirect, default threshold
+  v6f9c595b70251c78  reject  match         a caught row attested, the run-end seal carries a signature that does not verify
+  v791e80fd6a83d3ba  reject  match         the row rule declined under a pass-only threshold
+  v7cb1b503b1949a5f  reject  match         subject renamed and redated, the consumer pins the artifact it deploys
+  v90ab09b750cef3d3  reject  match         a fail result carrying no arming record, under an issuance-lag bound
+  v98f394423aa5b557  reject  match         a substrate row unattested under the pinned key
+  v9b8ca7d684c44efa  reject  match         every pin supplied, the observation key is a published test key
+  va72ebee89a241be5  accept  match         an artifact-only pass_indirect, threshold widened, row rule declined
+  va7d3390a39e7f057  reject  match         a fail result, every pin matching
+  vb06fc960b2573c46  accept  match         every pin supplied and matching
+  vbb4c9e723e13d57e  reject  match         an accepted-results list that names no threshold
+  vc6f175851693bdb8  reject  match         subject renamed and redated, the consumer bounds issuance lag at one day
+  vcf1aaa7d50dac677  reject  match         an artifact-only pass_indirect, threshold widened, row rule kept
+  vdb333a002c9246bd  reject  match         a wrong corpus pinned
+  ve68b24e46981d737  accept  match         the statement as issued, the same one-day bound
+  vf04e41f7fa1b93fd  reject  match         no consumer policy at all
+  vfa6e85fc58dfcc19  accept  match         the observation key pinned, the anchors and the scope declined by name
+  vffe497f243510a8f  accept  match         subject renamed and redated, the consumer pins the digest the observer bound
+
+  corpus   /home/user/.local/lib/python3.12/site-packages/agent_evidence_vectors/corpora/vectors-admission  (adversarial-execution-evidence-admission)
+  members  22  accept 5 / reject 17, as published
+  verdict  match 22   reason-parity 0   WRONG 0   no-answer 0
+
+  Reverse control (the probe must be able to go red)
+    flipped expected.admitted on v0016026d00a9abac in a copy of the manifest
+    result: WRONG 1, 'ours=False corpus=True', exit 1
+
+  Missing-corpus control
+    python corpus_check.py --corpus /tmp/nope  ->  CORPUS SKIPPED corpus-not-present, exit 2
+
+  Why this file exists
+    22/22 was produced by the corpus author's runner. Everything else in the one-command
+    package is ours end to end, so a stranger could check all of it except the number this
+    repo quotes most. This reads the published corpus directly and runs our reader on each
+    member, so that number no longer needs anyone else's harness to be re-derived.
+
+  Still not independent
+    Reader and comparison written by the same person. reason-parity is a separate column and
+    is never charged as a failure: a member whose admission answer matches while the wording
+    differs is a datum about vocabulary, not about correctness.

@@ -64,6 +64,8 @@ Two findings came out of the cross-implementation group, both filed rather than 
 - **`tree_size` is not authenticated** in an RFC 9942 receipt: `root` sits in the payload, `tree_size` and `leaf_index` sit in the unprotected header. A five-leaf receipt relabelled 6, 7, or 8 still verifies. At `n = 2^k` every index accepts `size + 1`, because the inclusion loop ends when the path is exhausted rather than when the size is. `size_binding.py` carries the two-line fix that closes it, and the Go library reproduces the same acceptance.
 - **Two cosignature forms exist in practice.** `transparency-dev/witness` co-signs with `note.Signer.Sign`, producing a 68-byte `0x01` signature; `tlog-cosignature` v1.1.0 describes a 72-byte `0x04` signature with an 8-byte timestamp inside the signed message. Both verify under their own convention, so a verifier implementing one and a witness emitting the other disagree silently. Asked at [C2SP/C2SP#407](https://github.com/C2SP/C2SP/issues/407) and [transparency-dev/witness#652](https://github.com/transparency-dev/witness/issues/652).
 
+Sixteenth check, not in the offline zip because it needs the corpus: `python corpus_check.py` reads `vectors-admission` straight from the published package and runs our reader on all 22 members — `match 22, reason-parity 0, WRONG 0`, with a flipped-expectation control that makes it exit 1.
+
 The attestation item on the conformance map stays **open**: there is no TEE on these machines. What exists is `attest.py`, a verifier with an empty trust store, which refuses an absent bundle, a quote that declares itself simulated, and a quote not bound to this statement and this nonce — so the item is open with a test that fails instead of a blank.
 
 ## What it verifies

@@ -79,3 +79,22 @@ python run_all.py
 **一条值得读两遍的结论。** `size_binding.py`：RFC 9942 收据里的树大小并未受认证——深度 k 的诚实证明
 对 size n+1 同样验过，n 为 2 的幂时每个索引都过。本目录的严格校验在循环后加一个条件（`fn == 0 且
 sn == 0`）即可全部拒绝，同时诚实收据仍全部通过。
+
+## The one claim the offline package cannot check, and how to check it
+
+`run_all.py` needs no network on purpose, and that is why it cannot cover the loudest number in this
+repository: 22/22 on `vectors-admission`. That number came from the corpus author's runner, so a
+stranger holding the zip can verify everything except the figure we quote most.
+
+```bash
+pip install agent-evidence-vectors==0.39.0     # unpacks the corpus alongside the package
+python corpus_check.py --verbose
+```
+
+`corpus_check.py` reads the published corpus files directly, runs **our** reader on each member as a
+subprocess, and compares the admission answer with the manifest's `expected`. No harness, no
+reference implementation. Current result: 22 members, `match 22`, `reason-parity 0`, `WRONG 0`.
+
+Two controls are in the receipt, because a probe that cannot go red is decoration: flipping one
+`expected.admitted` in a copy of the manifest produces `WRONG 1` and exit 1, and pointing `--corpus`
+at nothing produces `CORPUS SKIPPED corpus-not-present` with exit 2 rather than a silent pass.
