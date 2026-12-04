@@ -18,7 +18,9 @@ D = os.environ.get("NOTE_OUT", "/tmp/notedemo")
 def main():
     note = open(os.path.join(D, "go_note.txt")).read()
     vkey = open(os.path.join(D, "go_vkey.txt")).read().strip()
-    name, hash8, key_b64 = vkey.split("+")
+    # Go's key string is name + "+" + 4 hex digits + "+" + base64(0x01||pub), and base64 itself may
+    # contain "+", so the split has to stop after the third field rather than at every plus.
+    name, hash8, key_b64 = vkey.split("+", 2)
     raw = base64.b64decode(key_b64)
     assert raw[0] == 1, "expected an Ed25519 key"
     pub_hex = raw[1:].hex()
