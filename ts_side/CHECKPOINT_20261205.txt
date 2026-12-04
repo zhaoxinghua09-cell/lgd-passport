@@ -1,0 +1,55 @@
+SIGNED CHECKPOINTS — 2026-12-05
+Host: Linux 6.6.95.bck.4-rc6-amd64; python 3.12.11
+Command: /tmp/clean39/bin/python ts_side/checkpoint.py /tmp/ts_side_ckpt
+
+checkpoint selftest — signed tree head + consistency + receipt binding
+
+== positive
+  checkpoint size 4    size=4 root=0049cdd8c5e044ac… ok
+  checkpoint size 5    size=5 root=59f2d9303c399e6d… ok
+  consistency 4->5     1 nodes, verify=True
+  consistency 3->5     4 nodes, verify=True
+  receipt leaf 0 @5    True (ok)
+
+== negative: the inflation that passed before, and others
+  receipt relabelled size 6      size-not-in-checkpoint ok                               
+  receipt vs older checkpoint    checkpoint-root-mismatch ok                               
+  checkpoint by foreign key      checkpoint-signature-invalid ok                               
+  consistency proof altered      refused  ok
+
+== what this does and does not settle
+  An RFC 9942-only reader still cannot tell an inflated size: the checkpoint is not
+  inside the receipt, it is a separate object. What this shows is that the profile
+  can close the hole with two standard pieces it does not currently carry — a
+  signed head (RFC 9162 4.10) and a consistency proof (2.1.4.2) — and that once a
+  verifier requires a head, the relabelled receipt is refused by name.
+
+RESULT fails=0
+
+Consistency-proof cross-check (every first/second pair, 2 <= n <= 9, first < n)
+  1 2 1 True
+  1 3 2 True
+  2 3 1 True
+  1 4 2 True
+  2 4 1 True
+  …
+  pairs=36 failed=0
+
+Interpretation
+  Yesterday's report said a receipt's tree size is unauthenticated, and that a size can only
+  be believed if it comes from something else: a signed head of known size, or a consistency
+  proof to such a head. This file is that something else, and the attack from yesterday is now
+  refused by name.
+
+  The shape is the ordinary one. RFC 9162 4.10 signs size, root and time together; 2.1.4.2
+  proves one head extends the other. Every log in production has this — CT exposes an STH,
+  Trillian persists a Checkpoint, the C2SP checkpoint spec formalises the encoding. It is not
+  a research contribution, it is the part that a receipt-only deployment leaves out.
+
+  What the checkpoint does not do: it does not travel inside the receipt. An RFC 9942 reader
+  given only a receipt still cannot tell an inflated size. The profile would have to say that
+  a size claim is only valid alongside a head, and that is a sentence, not a format change.
+
+  Still not implemented: witness cosignatures over checkpoints, log-to-log gossip, persistence,
+  key rotation. Two of those are what make a head mean anything to a third party, so this file
+  should be read as 'the gap is closable with standard parts', not 'the gap is closed'.
