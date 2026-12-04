@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the interop kit in this tab</title>
+<style>
+  :root{
+    --ink:#12161c; --muted:#5b6672; --line:#e2e6eb; --bg:#fbfcfd;
+    --ok:#0f7a44; --okbg:#eaf6ef; --bad:#a3231f; --badbg:#fbeeed; --warn:#8a5a00; --warnbg:#fdf5e6;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",system-ui,sans-serif;}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+  h1{font-size:28px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--muted);margin:0 0 28px;max-width:64ch}
+  .drop{border:1.5px dashed var(--line);border-radius:14px;background:#fff;padding:36px 24px;text-align:center;
+        transition:border-color .15s,background .15s;cursor:pointer}
+  .drop.hot{border-color:#7aa2ff;background:#f4f7ff}
+  .drop strong{display:block;font-size:16px;margin-bottom:6px}
+  .drop span{color:var(--muted);font-size:14px}
+  .drop input{display:none}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink);
+       padding:9px 16px;border-radius:9px;font-size:14px;cursor:pointer;font-family:inherit}
+  .btn:hover{border-color:#b9c2cc}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  section{margin-top:32px}
+  h2{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:600}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+  .row{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:baseline;
+       padding:14px 18px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .mark{font-family:var(--mono);font-size:13px;font-weight:700}
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)} .idle{color:#b3bcc6}
+  .row .what{font-size:15px}
+  .row .how{color:var(--muted);font-size:13px;margin-top:2px}
+  .row .val{font-family:var(--mono);font-size:13px;text-align:right;white-space:nowrap}
+  .verdict{padding:18px;border-radius:12px;margin-top:22px;display:none}
+  .verdict.show{display:block}
+  .verdict.good{background:var(--okbg);border:1px solid #c6e6d3}
+  .verdict.bad{background:var(--badbg);border:1px solid #f0cfcd}
+  .verdict.warned{background:var(--warnbg);border:1px solid #f0dfb8}
+  .verdict h3{margin:0 0 6px;font-size:17px}
+  .verdict p{margin:0;font-size:14px;color:#3a444f}
+  table.mani{width:100%;border-collapse:collapse;font-size:14px}
+  table.mani th,table.mani td{text-align:left;padding:9px 18px;border-top:1px solid var(--line)}
+  table.mani th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  table.mani td.n{font-family:var(--mono);text-align:right}
+  pre{background:#0f1319;color:#d6e2ee;border-radius:10px;padding:16px;overflow:auto;font-family:var(--mono);
+      font-size:12.5px;line-height:1.55;margin:0}
+  .limits{background:#fff;border:1px solid var(--line);border-left:3px solid #c9d2dc;border-radius:8px;padding:16px 18px;font-size:14px;color:#3a444f}
+  .limits b{color:var(--ink)}
+  .limits ul{margin:8px 0 0;padding-left:20px}
+  .limits li{margin:4px 0}
+  .acts{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .foot{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+  code{font-family:var(--mono);font-size:.92em;background:#eef1f5;padding:1px 5px;border-radius:4px}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid #cfd6de;border-top-color:var(--ink);
+        border-radius:50%;animation:s .7s linear infinite;vertical-align:-1px}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Check the interop kit in this tab</h1>
+  <p class="lede">Drop <code>interop-kit-cose-r12.zip</code> below. The file is read by this page, in this tab.
+     Nothing is uploaded, and the page makes no network requests after it loads.</p>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept=".zip">
+    <strong id="dropTitle">Drop the zip here, or click to choose it</strong>
+    <span id="dropHint">expected: 19,951,654 bytes · sha256 38687eeb…78f1</span>
+  </label>
+
+  <div class="verdict" id="verdict"><h3 id="vTitle"></h3><p id="vBody"></p></div>
+
+  <section>
+    <h2>What was checked</h2>
+    <div class="card" id="rows">
+      <div class="row"><span class="mark idle" id="m1">·</span><div><div class="what">This file is the published artifact</div>
+        <div class="how">SHA-256 of the bytes you dropped, against the value in the release notes</div></div>
+        <span class="val idle" id="v1">—</span></div>
+      <div class="row"><span class="mark idle" id="m2">·</span><div><div class="what">Every file inside matches <code>SHA256SUMS</code></div>
+        <div class="how">37 lines, each recomputed here from the archive's own bytes</div></div>
+        <span class="val idle" id="v2">—</span></div>
+      <div class="row"><span class="mark idle" id="m3">·</span><div><div class="what">Every file inside matches the frozen expectations</div>
+        <div class="how"><code>EXPECTATIONS_FROZEN.json</code>: 34 file digests, written before any outside replay existed</div></div>
+        <span class="val idle" id="v3">—</span></div>
+    </div>
+  </section>
+
+  <section id="maniSec" style="display:none">
+    <h2>What a replay is held to</h2>
+    <div class="card">
+      <table class="mani" id="mani"><thead><tr><th>layer</th><th style="text-align:right">cases</th>
+        <th style="text-align:right">expected pass</th><th style="text-align:right">expected fail</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this page cannot tell you</h2>
+    <div class="limits">
+      <b>It checks integrity, not execution.</b> It never runs a reader, so it cannot confirm that 288 cases pass —
+      only that the file claiming so has not been altered since publication.
+      <ul>
+        <li>The expected numbers live in a file the author wrote. Their being consistent with the bytes proves
+            the kit was not edited afterwards; it does not prove the numbers are right.</li>
+        <li>Only the zip's own SHA-256 is anchored outside this kit. <code>SHA256SUMS</code> and the frozen file
+            are inside it, so a forger who rebuilt both consistently would pass rows 2 and 3 and fail row 1.</li>
+        <li>Running the four layers needs Python or Node: <code>run.sh</code> in the zip does that, and
+            <code>receipt.py</code> writes the <code>who.json</code> the repository asks you to paste back.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="recSec" style="display:none">
+    <h2>Your receipt</h2>
+    <pre id="receipt"></pre>
+    <div class="acts">
+      <button class="btn primary" id="dl">Download who.json</button>
+      <button class="btn" id="cp">Copy</button>
+    </div>
+  </section>
+
+  <p class="foot">Built for <code>zhaoxinghua09-cell/lgd-passport</code>, release <code>v2026.12.04-interop-cose</code>.
+     One file, no dependencies, no tracking. If a check fails on a file you believe is genuine, the digest is the
+     thing to trust, not this page.</p>
+</div>
+
+<script>
+/* ===== verification core: identical to core.js, tested under Node before publishing ===== */
+const PUBLISHED_SHA = '38687eeb9288e17f385c548fefee80bfd5164c285a200cc314ff32e4ecd178f1';
+const PUBLISHED_BYTES = 19951654;
+// Verification core shared by the page and by the Node test harness.
+// Deliberately dependency-free: WebCrypto for SHA-256, DecompressionStream for deflate.
+// Nothing here trusts a server: every byte is read from the file the visitor dropped in.
+
+const dec = new TextDecoder();
+
+async function sha256hex(bytes) {
+  const d = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* ---------- ZIP: read the central directory, do not trust names or sizes ---------- */
+
+function u16(v, o) { return v.getUint16(o, true); }
+function u32(v, o) { return v.getUint32(o, true); }
+
+function listZip(bytes) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  // find End of Central Directory: 0x06054b50, scanning back over the optional comment
+  let eocd = -1;
+  const min = Math.max(0, bytes.length - 65557);
+  for (let i = bytes.length - 22; i >= min; i--) {
+    if (u32(dv, i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('not a zip: no end-of-central-directory record');
+  const count = u16(dv, eocd + 10);
+  let ptr = u32(dv, eocd + 16);
+  if (count === 0xffff || ptr === 0xffffffff) {
+    throw new Error('zip64 archives are not handled by this page');
+  }
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    if (u32(dv, ptr) !== 0x02014b50) throw new Error('bad central directory at entry ' + i);
+    const method = u16(dv, ptr + 10);
+    const compSize = u32(dv, ptr + 20);
+    const nameLen = u16(dv, ptr + 28);
+    const extraLen = u16(dv, ptr + 30);
+    const commentLen = u16(dv, ptr + 32);
+    const localOff = u32(dv, ptr + 42);
+    const name = new TextDecoder().decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+    out.push({ name, method, compSize, localOff });
+    ptr += 46 + nameLen + extraLen + commentLen;
+  }
+  return out;
+}
+
+function sliceEntry(bytes, e) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (u32(dv, e.localOff) !== 0x04034b50) throw new Error('bad local header for ' + e.name);
+  const nameLen = u16(dv, e.localOff + 26);
+  const extraLen = u16(dv, e.localOff + 28);
+  const start = e.localOff + 30 + nameLen + extraLen;
+  return bytes.subarray(start, start + e.compSize);
+}
+
+async function inflateRaw(u8) {
+  const ds = new DecompressionStream('deflate-raw');
+  const stream = new Blob([u8]).stream().pipeThrough(ds);
+  const buf = await new Response(stream).arrayBuffer();
+  return new Uint8Array(buf);
+}
+
+async function readEntry(bytes, entry) {
+  const raw = sliceEntry(bytes, entry);
+  if (entry.method === 0) return raw;
+  if (entry.method === 8) return await inflateRaw(raw);
+  throw new Error('unsupported compression method ' + entry.method + ' for ' + entry.name);
+}
+
+/* ---------- the two text formats inside the kit ---------- */
+
+function parseSums(text) {
+  const rows = [];
+  for (const line of text.split('\n')) {
+    const m = line.trim().match(/^([0-9a-fA-F]{64})\s+\*?(.+)$/);
+    if (m) rows.push({ hash: m[1].toLowerCase(), name: m[2].trim() });
+  }
+  return rows;
+}
+
+/* ---------- the whole check ---------- */
+
+async function verifyKit(bytes, opts = {}) {
+  const wantZipSha = opts.expectedZipSha || null;
+  const result = {
+    zip: { bytes: bytes.length, sha256: await sha256hex(bytes), expected: wantZipSha, matches: null },
+    entries: 0,
+    sums: { listed: 0, verified: 0, mismatched: [], missing: [] },
+    frozen: { present: false, listed: 0, verified: 0, mismatched: [], missing: [] },
+    manifest: null,
+    problems: [],
+  };
+  if (wantZipSha) result.zip.matches = result.zip.sha256 === wantZipSha;
+
+  const list = listZip(bytes);
+  result.entries = list.length;
+  const byName = new Map(list.map(e => [e.name, e]));
+
+  // the kit unpacks into one top directory; find the prefix rather than assuming it
+  const sumsEntry = list.find(e => /(^|\/)SHA256SUMS$/.test(e.name));
+  const frozenEntry = list.find(e => /(^|\/)EXPECTATIONS_FROZEN\.json$/.test(e.name));
+  if (!sumsEntry) { result.problems.push('no SHA256SUMS inside the archive'); return result; }
+  const prefix = sumsEntry.name.replace(/SHA256SUMS$/, '');
+
+  const sums = parseSums(dec.decode(await readEntry(bytes, sumsEntry)).replace(/\r/g, ''));
+  result.sums.listed = sums.length;
+  for (const row of sums) {
+    const e = byName.get(prefix + row.name);
+    if (!e) { result.sums.missing.push(row.name); continue; }
+    const got = await sha256hex(await readEntry(bytes, e));
+    if (got === row.hash) result.sums.verified++;
+    else result.sums.mismatched.push({ name: row.name, listed: row.hash, actual: got });
+  }
+
+  if (frozenEntry) {
+    const frozen = JSON.parse(dec.decode(await readEntry(bytes, frozenEntry)));
+    result.frozen.present = true;
+    result.manifest = {
+      tool: frozen.tool || null,
+      honest_scope: frozen._honest_scope || null,
+      suites: frozen.suites ? Object.fromEntries(Object.entries(frozen.suites).map(
+        ([k, v]) => [k, v && v.totals ? v.totals : null])) : null,
+    };
+    const files = frozen.kit_files || {};
+    result.frozen.listed = Object.keys(files).length;
+    for (const [name, hash] of Object.entries(files)) {
+      const e = byName.get(prefix + name);
+      if (!e) { result.frozen.missing.push(name); continue; }
+      const got = await sha256hex(await readEntry(bytes, e));
+      if (got === hash) result.frozen.verified++;
+      else result.frozen.mismatched.push({ name, listed: hash, actual: got });
+    }
+  } else {
+    result.problems.push('no EXPECTATIONS_FROZEN.json inside the archive');
+  }
+
+  if (result.zip.matches === false) result.problems.push('this zip is not the published artifact');
+  if (result.sums.mismatched.length) result.problems.push(result.sums.mismatched.length + ' file(s) differ from SHA256SUMS');
+  if (result.frozen.mismatched.length) result.problems.push(result.frozen.mismatched.length + ' file(s) differ from the frozen expectations');
+  return result;
+}
+
+/* ===== page behaviour ===== */
+const $ = id => document.getElementById(id);
+let lastResult = null;
+
+function setRow(n, state, value) {
+  const mark = $('m' + n), val = $('v' + n);
+  mark.className = 'mark ' + state;
+  val.className = 'val ' + state;
+  mark.textContent = state === 'ok' ? '✓' : state === 'bad' ? '✗' : state === 'warn' ? '!' : '·';
+  val.textContent = value;
+}
+
+function verdict(kind, title, body) {
+  const v = $('verdict');
+  v.className = 'verdict show ' + kind;
+  $('vTitle').textContent = title;
+  $('vBody').textContent = body;
+}
+
+async function handle(file) {
+  $('dropTitle').textContent = 'Reading ' + file.name + ' …';
+  $('dropHint').textContent = (file.size).toLocaleString() + ' bytes';
+  ['1','2','3'].forEach(n => setRow(n, 'idle', '—'));
+  $('verdict').className = 'verdict';
+  $('recSec').style.display = 'none';
+  $('maniSec').style.display = 'none';
+
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let r;
+  try {
+    r = await verifyKit(bytes, { expectedZipSha: PUBLISHED_SHA });
+  } catch (e) {
+    verdict('bad', 'That file could not be read as a zip', String(e && e.message || e));
+    $('dropTitle').textContent = 'Drop the zip here, or click to choose it';
+    return;
+  }
+  lastResult = r;
+
+  setRow(1, r.zip.matches ? 'ok' : 'bad',
+    r.zip.matches ? 'sha256 matches' : r.zip.sha256.slice(0, 12) + '… ≠ published');
+  setRow(2, r.sums.mismatched.length || r.sums.missing.length ? 'bad' : 'ok',
+    r.sums.verified + '/' + r.sums.listed + ' files');
+  setRow(3, r.frozen.mismatched.length || r.frozen.missing.length ? 'bad' : 'ok',
+    r.frozen.verified + '/' + r.frozen.listed + ' digests');
+
+  const clean = r.problems.length === 0;
+  if (clean) {
+    verdict('good', 'This is the published kit, byte for byte',
+      'All three checks agree. What that establishes, and what it does not, is written below.');
+  } else if (!r.zip.matches && r.sums.mismatched.length === 0 && r.frozen.mismatched.length === 0) {
+    verdict('warned', 'The contents are consistent, but these are not the published bytes',
+      'Every internal digest agrees with itself, and the archive hash is not the published one. ' +
+      'That is what a rebuilt kit looks like — including an honest rebuild. Ask where the file came from.');
+  } else {
+    verdict('bad', 'This file is not the kit that was published',
+      r.problems.join('. ') + '.');
+  }
+
+  if (r.manifest && r.manifest.suites) {
+    const tb = $('mani').querySelector('tbody');
+    tb.innerHTML = '';
+    for (const [name, t] of Object.entries(r.manifest.suites)) {
+      if (!t) continue;
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + name + '</td><td class="n">' + t.vectors + '</td><td class="n">' + t.pass +
+                     '</td><td class="n">' + t.fail + '</td>';
+      tb.appendChild(tr);
+    }
+    $('maniSec').style.display = '';
+  }
+
+  const receipt = {
+    tool: 'browser-integrity-check/v1',
+    when_utc: new Date().toISOString(),
+    file: { name: file.name, bytes: r.zip.bytes, sha256: r.zip.sha256 },
+    published: { sha256: PUBLISHED_SHA, bytes: PUBLISHED_BYTES, matches: r.zip.matches },
+    sha256sums: { listed: r.sums.listed, verified: r.sums.verified,
+                  mismatched: r.sums.mismatched, missing: r.sums.missing },
+    frozen: { listed: r.frozen.listed, verified: r.frozen.verified,
+              mismatched: r.frozen.mismatched, missing: r.frozen.missing },
+    expected_layers: r.manifest ? r.manifest.suites : null,
+    problems: r.problems,
+    environment: { user_agent: navigator.userAgent, language: navigator.language,
+                   hardware_concurrency: navigator.hardwareConcurrency || null },
+    relationship_to_repo: '',
+    note: 'Integrity check only: no reader was executed, so this says nothing about whether the cases pass.'
+  };
+  $('receipt').textContent = JSON.stringify(receipt, null, 2);
+  $('recSec').style.display = '';
+  $('dropTitle').textContent = 'Checked ' + file.name;
+  $('dropHint').textContent = 'drop another file to start over';
+
+  $('dl').onclick = () => {
+    const blob = new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'who.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  $('cp').onclick = async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify(receipt, null, 2)); $('cp').textContent = 'Copied'; }
+    catch { $('cp').textContent = 'Select and copy manually'; }
+  };
+}
+
+const drop = $('drop');
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('hot'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('hot'));
+drop.addEventListener('drop', e => {
+  e.preventDefault(); drop.classList.remove('hot');
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) handle(f);
+});
+$('file').addEventListener('change', e => { const f = e.target.files[0]; if (f) handle(f); });
+</script>
+</body>
+</html>
