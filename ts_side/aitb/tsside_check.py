@@ -1,0 +1,79 @@
+"""AITB probe: the three ts_side files are the bytes that were published, and their self-tests pass.
+
+Two separate claims, checked separately:
+  files  — sha256 of each of the six files equals the value recorded when they were published
+  issuer / checkpoint / witness — each self-test prints RESULT fails=0
+
+The issuer self-test needs the profile reader, which is not on this machine; it is run here by
+`tsside_issuer` only when TSSIDE_READER points at one, and reported as SKIPPED otherwise. A skip is
+not a pass, and the preset counts it as such.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+DIR = os.environ.get("TSSIDE_DIR", r"C:\Users\SZYL\Doubao\chats\2026-12-04\new-chat-102\ts_side")
+EXPECT = {
+    "ts_issuer.py": "6b382f48eebc6be926c2dc270956dba43c3e9a6a19bb1c73c782d9cc95ce16cc",
+    "checkpoint.py": "86c8bf8e6ca8b980f50d69fc16615ddc7dc9a56b40474a3beb3c7b848c58a68e",
+    "witness.py": "0955ea0c68c2b912e55aa8ce17fb9575b02d06896efdd4bfb3415a58a9e96163",
+    "TS_SIDE_20261204.txt": "cc0ad428440eafbb931f5c27d9eae4f63b57a96f0138fe4501b3db94ae5b277d",
+    "CHECKPOINT_20261205.txt": "e2184d5db840fd54a175e08cb78d6b73c64aca79e2804eeaf9b7d0484b6635e7",
+    "WITNESS_20261205.txt": "a9dbe0176a19442a0dd4dbcd5133bdbd65d11b2a478edc1566dd4a613bc3ecc0",
+}
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def cmd_files():
+    bad = []
+    for name, want in EXPECT.items():
+        p = os.path.join(DIR, name)
+        if not os.path.exists(p):
+            bad.append(name + ":missing")
+            continue
+        got = sha(p)
+        if got != want:
+            bad.append("%s:%s" % (name, got[:16]))
+    if bad:
+        print("FILES BAD " + " ".join(bad))
+        return 1
+    print("FILES OK n=%d" % len(EXPECT))
+    return 0
+
+
+def cmd_selftest(which):
+    script = {"issuer": "ts_issuer"}.get(which, which)
+    args = [sys.executable, os.path.join(DIR, script + ".py")]
+    if which == "checkpoint":
+        args.append(os.path.join(os.environ.get("TEMP", "/tmp"), "ts_side_aitb"))
+    out = subprocess.run(args, capture_output=True, text=True, cwd=DIR)
+    tail = (out.stdout or out.stderr).strip().splitlines()[-1:] or [""]
+    line = tail[0]
+    if which == "issuer":
+        reader = os.environ.get("TSSIDE_READER")
+        if not reader:
+            print("ISSUER SKIPPED no reader on this machine")
+            return 2
+        args = [sys.executable, os.path.join(DIR, "ts_issuer.py"), "selftest", reader,
+                os.path.join(os.environ.get("TEMP", "/tmp"), "ts_side_aitb")]
+        out = subprocess.run(args, capture_output=True, text=True, cwd=DIR)
+        lines = [l for l in ((out.stdout or "") + "\n" + (out.stderr or "")).splitlines() if l.strip()]
+        line = lines[-1] if lines else "no-output rc=%d" % out.returncode
+    print("%s %s" % (which.upper(), line))
+    return 0 if "fails=0" in line else 1
+
+
+if __name__ == "__main__":
+    what = sys.argv[1] if len(sys.argv) > 1 else "files"
+    if what == "files":
+        sys.exit(cmd_files())
+    sys.exit(cmd_selftest(what))
