@@ -83,6 +83,18 @@ def cmd_selftest(which):
     return 0 if "fails=0" in line else 1
 
 
+def cmd_reproduce():
+    """The one command an outsider runs: every check in one report."""
+    out = subprocess.run([sys.executable, os.path.join(DIR, "run_all.py")],
+                         capture_output=True, text=True, cwd=DIR)
+    text = (out.stdout or "") + (out.stderr or "")
+    lines = [l for l in text.splitlines() if l.strip()]
+    last = lines[-1] if lines else ""
+    ok = "fail=0" in last and "pass=" in last
+    print("REPRODUCE %s (%s)" % ("RESULT fails=0" if ok else "RESULT fails=1", last.strip()))
+    return 0 if ok else 1
+
+
 def cmd_go_note():
     """Cross-implementation check: our note judged by Go's signed-note code, and back.
 
@@ -107,6 +119,8 @@ if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "files"
     if what == "files":
         sys.exit(cmd_files())
+    if what == "reproduce":
+        sys.exit(cmd_reproduce())
     if what == "go_note":
         sys.exit(cmd_go_note())
     sys.exit(cmd_selftest(what))
