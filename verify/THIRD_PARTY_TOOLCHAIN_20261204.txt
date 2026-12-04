@@ -1,0 +1,32 @@
+THIRD-PARTY TOOLCHAIN CHECK — 2026-12-04
+Purpose: verify the published kit with tools the author did not write.
+Host: Linux 6.6.95.bck.4-rc6-amd64; OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)
+
+== 1. Info-ZIP opens the archive
+UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.
+    testing: interop-kit-cose/verify_frozen.py   OK
+No errors detected in compressed data of /tmp/xcheck/interop-kit-cose-r12.zip.
+
+== 2. coreutils recomputes every digest (not our parser, not our page)
+sha256sum (GNU coreutils) 8.32
+sha256sum -c SHA256SUMS -> 37 OK, 0 failed
+
+== 3. OpenSSL verifies the RFC 3161 timestamp over EXPECTATIONS_FROZEN.json
+-- against the public system trust store:
+Verification: OK
+-- imprint and serial, as printed by OpenSSL:
+Serial number: 0xCB3B56B92FA6699CBAB2AFE8F5F10E36BA9DA719
+Time stamp: Dec  4 15:08:35 2026 GMT
+-- one byte appended to the data, same token:
+error:17800067:time stamp routines:ts_check_imprints:message imprint mismatch:../crypto/ts/ts_rsp_verify.c:512:
+Verification: FAILED
+
+== 4. What OpenSSL would not accept, stated plainly
+error:unable to get issuer certificate
+Verification: FAILED
+  the kit ships the signer certificate only; the chain is Sectigo R37 -> R41 -> R46.
+  against the system trust store it verifies; in a minimal container the chain must be supplied.
+
+Scope: these checks establish that the bytes are intact, that every internal digest is right,
+and that the timestamp is genuine and covers exactly this file. They say nothing about whether
+the 288 cases pass: that still requires running the layers, in Python or Node.
