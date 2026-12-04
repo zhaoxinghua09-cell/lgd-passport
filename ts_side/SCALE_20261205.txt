@@ -1,0 +1,102 @@
+RECEIPTS AT SCALE, AND THE SIZE THAT IS NOT IN THEM — 2026-12-05
+Host: Linux; python 3.12.11
+Commands: python ts_side/batch_issue.py ; python ts_side/size_binding.py ; bash ts_side/interop_size/run.sh
+
+SCALE N=65536 leaves, M=2048 receipts
+  root                      5139caf8c964b9e8b563b59e7c7b1cd01a45275ce74ac3e256ec0734beecc50a
+  build                     0.18s
+  issue 2048  receipts     0.15s  (13978/s)
+  verify 2048 receipts     0.26s  (7836/s)
+  all verified              yes
+  strict verifier           honest 2048/2048 pass, forged 0/256 pass
+  size+1 forgery at N=1     accepted (ok)
+  size+1 forgery at N=65536 256/256 accepted  <- expected, see size_binding.py
+  exported                  512 proofs -> SCALE_PROOFS.json
+SCALE RESULT fails=0
+
+TREE SIZE IN A RECEIPT — is it authenticated by the inclusion proof?
+
+  claimed size = real size + 1, honest proof, same root
+  real n   indices    RFC 9162 verifier      strict verifier       
+  2        2 tested   2/2 accepted           0/2 accepted          
+  4        4 tested   4/4 accepted           0/4 accepted          
+  8        4 tested   4/4 accepted           0/4 accepted          
+  16       4 tested   4/4 accepted           0/4 accepted          
+  64       4 tested   4/4 accepted           0/4 accepted          
+  1024     4 tested   4/4 accepted           0/4 accepted          
+  65536    4 tested   4/4 accepted           0/4 accepted          
+
+  and the same at non-power-of-two sizes, where the lie is only partly caught
+  n=5      size n+1 accepted for 4/5 indices
+  n=9      size n+1 accepted for 8/9 indices
+  n=17     size n+1 accepted for 16/17 indices
+  n=33     size n+1 accepted for 32/33 indices
+  n=1000   size n+1 accepted for 992/1000 indices
+
+  the honest receipts are unaffected: at the real size every index verifies both ways
+  n=9, true size: 9/9 pass under both verifiers
+
+
+  Read the first column pair together: at every power of two, the specified verifier accepts
+  the wrong size for every index tested, and the strict verifier accepts none. The difference
+  between them is one condition — that the recomputation ends where the tree ends.
+
+  Why it matters for receipts: the size is in the unprotected header (RFC 9942 4.3), so it was
+  never signed; the inclusion proof was supposed to be what binds it, and it does not. A receipt
+  can therefore be presented as evidence of a log twice its size. Freshness and append-only
+  claims need the checkpoint, not the receipt — which is what we said on 12-04, now with the
+  measurement instead of the anecdote.
+SIZE RESULT fails=0
+
+THIRD-PARTY CHECK OF THE SAME TUPLES (github.com/transparency-dev/merkle v0.0.2)
+
+TRANSPARENCY-DEV/MERKLE v0.0.2 — same tuples, claimed size = true size + 1
+  real n   cases      accepted by their verifier
+  2        4          2/4
+  4        8          4/8
+  5        4          3/4
+  8        6          3/6
+  9        4          3/4
+  16       6          3/6
+  64       6          3/6
+  1000     6          5/6
+  1024     6          3/6
+
+  total accepted 29/50
+  control, true size: 25 accepted
+  refusal reason x4: wrong proof size 1, want 2
+  refusal reason x3: wrong proof size 10, want 11
+  refusal reason x4: wrong proof size 2, want 3
+  refusal reason x3: wrong proof size 3, want 4
+  refusal reason x3: wrong proof size 4, want 5
+  refusal reason x3: wrong proof size 6, want 7
+  refusal reason x1: wrong proof size 8, want 9
+  (hasher *rfc6962.Hasher, sha256 of a tag 56a18279)
+VERDICT partial
+
+What this adds up to
+  Volume: 2,048 receipts over 65,536 leaves, ~13k/s issued and ~7.7k/s verified single-threaded in
+  Python; 2048/2048 honest receipts pass, 0/256 forged pass under the strict verifier. Volume was
+  never the interesting part.
+
+  The interesting part is what the volume exposed. Our 12-04 note said a receipt's tree size is not
+  authenticated and blamed the empty proof of a one-leaf log. That was the anecdote, not the cause.
+  RFC 9162 2.1.3.2 ends its recomputation when the path is exhausted, not when the claimed size is
+  consumed, so an honest proof of depth k also verifies against size n+1: for every index when n is
+  a power of two (4/4 at n = 2, 4, 8, 16, 64, 1024, 65536), and for almost every index otherwise
+  (992/1000 at n = 1000; only the rightmost unpaired subtree is caught).
+
+  The fix is one condition — after the loop require fn == 0 and sn == 0 — and it costs nothing:
+  0/28 forged receipts pass at the sizes measured, 9/9 honest ones still do.
+
+  Their library refuses 21 of 25 inflated cases, because it checks that the proof length equals the
+  depth implied by the claimed size. The 4 it accepts are the cases where n and n+1 imply the same
+  depth, so the length check cannot separate them. So the hole is ours, their check is stronger than
+  ours and still not complete, and only the arithmetic check closes it.
+
+  For receipts as evidence this settles a claim we had been making carefully: an RFC 9942 receipt
+  cannot carry a freshness or append-only statement — not because the size went unsigned, but
+  because the proof meant to bind it does not bind it. That has to come from a checkpoint.
+
+  Not settled: nobody outside this repository has read any of it. And the correction above is to our
+  own earlier note, which was wrong about the cause.
