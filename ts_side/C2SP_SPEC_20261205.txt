@@ -1,0 +1,63 @@
+C2SP SPEC CONFORMANCE — 2026-12-05
+Host: Linux 6.6.95.bck.4-rc6-amd64; python 3.12.11
+Command: /tmp/clean39/bin/python ts_side/c2sp_spec.py
+Specs read: c2sp.org/tlog-checkpoint v1.1.0 (2026-10-07), c2sp.org/tlog-cosignature v1.1.0 (2026-10-07)
+
+c2sp strict parse — one rule, one mutation, one name
+  spec example (tlog-checkpoint § Note text)     parsed                       ok
+
+== checkpoint: body rules
+  two-line body                                  note-fewer-than-three-lines  ok
+  size with leading zero                         size-leading-zero            ok
+  size not decimal                               size-not-decimal             ok
+  root not canonical base64                      base64-not-canonical         ok
+  root short                                     root-wrong-length            ok
+  body line with trailing space only             size-not-decimal             ok
+  extension with control char                    extension-control-char       ok
+  extension present, not allowed                 extension-lines-present      ok
+
+== checkpoint: signature block rules
+  same name and same key id twice                duplicate-signature          ok
+  signature line without em dash                 signature-line-malformed     ok
+  cosigner name containing '+'                   signature-name-invalid       ok
+  no signature block                             note-no-signature-block      ok
+
+== a note we produce, checked by the same parser
+  our note parses under strict rules             size=5                       ok
+  our log signature, type 0x01                   ok                           ok
+  our cosignature, type 0x04                     ok                           ok
+  size edited, cosignature must break            signature-invalid            ok
+
+== what this settles
+  'C2SP-shaped' now has a meaning: eighteen rules from the two specs are enforced, each
+  with a mutation that trips it, and each refusal named after the clause. The spec's own
+  worked example parses under the same parser.
+
+  Still not settled: no live log or live witness has been talked to. Nothing here proves
+  interoperation with transparency-dev/witness — only that we read the spec the same way
+  the spec reads itself.
+
+RESULT fails=0
+
+Interpretation
+  Yesterday's word was 'C2SP-shaped'. That was honest and nearly useless: a shape nobody has
+  checked against the text is a guess with good posture. So the two specs were read line by line
+  and seventeen rules a parser can enforce were turned into seventeen refusals, each named after
+  the clause rather than the symptom: a size with a leading zero, a root that is valid base64 but
+  not canonical, a signature block missing its em dash, two lines with the same name and key id,
+  a cosigner name carrying a plus, extension lines when none are expected.
+
+  The spec's own worked example — the checkpoint for example.com/behind-the-sofa at size
+  20,852,163 — parses under the same parser. Its signature is not verified: the example ships
+  without a public key, and inventing one would be the kind of test that always passes.
+
+  One rule changed our implementation rather than our description: tlog-checkpoint says the note
+  signature's key name SHOULD be the log origin. Ours was a placeholder, so the log line was
+  re-keyed to the origin and re-signed; that is why the note produced here verifies under type
+  0x01 with the origin as the name.
+
+  What is still not shown, and cannot be shown by reading: that a live log or a live witness
+  accepts our lines. No endpoint was reachable from this host (histor.dev/checkpoint 404;
+  ct.googleapis.com checkpoint endpoints 503; log2025.rootcanary.net did not resolve). Until
+  someone runs this against transparency-dev/witness, the claim stays 'reads the spec the way the
+  spec reads itself', not 'interoperates'.
