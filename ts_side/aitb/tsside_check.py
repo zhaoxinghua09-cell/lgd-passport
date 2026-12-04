@@ -11,6 +11,7 @@ not a pass, and the preset counts it as such.
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -74,8 +75,31 @@ def cmd_selftest(which):
     return 0 if "fails=0" in line else 1
 
 
+def cmd_go_note():
+    """Cross-implementation check: our note judged by Go's signed-note code, and back.
+
+    Skipping is not passing: without a Go toolchain this prints GONOTE SKIPPED and exits 2, which the
+    gate records as SKIP rather than PASS.
+    """
+    if not shutil.which("go"):
+        print("GONOTE SKIPPED no go toolchain on this machine")
+        return 2
+    work = os.path.join(os.environ.get("TEMP", "/tmp"), "ts_side_gonote")
+    env = dict(os.environ, NOTE_OUT=work, PATH=os.environ.get("PATH", ""))
+    out = subprocess.run(["bash", os.path.join(DIR, "interop_go", "run.sh")],
+                         capture_output=True, text=True, cwd=DIR, env=env)
+    text = (out.stdout or "") + (out.stderr or "")
+    codes = [l for l in text.splitlines() if "RESULT fails=" in l]
+    ok = len(codes) == 2 and all(l.rstrip().endswith("fails=0") for l in codes)
+    print("GONOTE %s" % ("RESULT fails=0" if ok else "RESULT fails=1 " + " | ".join(codes)))
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "files"
     if what == "files":
         sys.exit(cmd_files())
+    if what == "go_note":
+        sys.exit(cmd_go_note())
     sys.exit(cmd_selftest(what))
+
