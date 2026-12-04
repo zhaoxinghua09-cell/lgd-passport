@@ -1,0 +1,23 @@
+ONE COMMAND — 2026-12-05
+
+  Bundle:  ts_side-20261205.zip   45 files, 76,306 bytes
+  sha256:  0945ae9cc1f45c58a708f40fe29a8f1804f26eead979ea645d4d7df07b6bd7c0
+  Run:     unzip the bundle, cd ts_side, python run_all.py
+
+  Fresh unpack, Linux, Python 3.12.11, Go 1.23:
+    13 checks PASS, 0 FAIL, 0 SKIPPED
+    REPRODUCE RESULT pass=13 fail=0 skip=0
+    report sha256 65c1e256349b6e50
+
+  A bug this found, which no test inside the tree could have found:
+    read_go_note.py split Go's verifier key on every "+", so a key whose base64 contained "+"
+    crashed with "too many values to unpack". It passed in the working directory, where a
+    leftover file happened to avoid the case, and failed on the first clean unpack. Fixed by
+    splitting once: name, hash8, rest = vkey.split("+", 2). This is the argument for publishing
+    a bundle rather than a directory: the bundle is what an outsider actually gets.
+
+  Nine of the thirteen checks run without Go; the four Go ones report SKIPPED rather than pass,
+  because "we could not check" and "it checked out" are different sentences.
+
+  Still zero outside readers. This bundle makes the check cheap for someone else; it does not
+  make anyone else have done it.
