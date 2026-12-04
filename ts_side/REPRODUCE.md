@@ -18,7 +18,7 @@ people running this can compare machines without comparing screenshots.
 
 ## English
 
-**What it checks.** Fifteen checks in four kinds:
+**What it checks.** Fourteen checks in four kinds. (An earlier version of this line said fifteen; `run_all.py` runs fourteen plus the aggregate run, and the sixteenth — `corpus_check.py` — needs the corpus and is not in this zip. Corrected 2026-12-05.)
 
 1. *Specification rules.* `c2sp_spec.py` (17 named refusals against tlog-checkpoint), `cosign_forms.py`
    (both cosignature forms, decided by payload length, counted separately), `policy.py` (policy

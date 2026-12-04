@@ -50,7 +50,7 @@ Separate from the passport verifier, and much smaller to try. A second package i
 unzip ts_side-20261205b.zip && cd ts_side && python run_all.py
 ```
 
-Fifteen checks, about a minute, Python 3.12+; four are reported as **skipped** rather than passed when Go is absent. Each check is its own process, its own output directory, and prints one `RESULT` line; `_reproduce_work/report.json` records every script's sha256 next to its verdict.
+Fourteen checks, about a minute, Python 3.12+; four are reported as **skipped** rather than passed when Go is absent. Each check is its own process, its own output directory, and prints one `RESULT` line; `_reproduce_work/report.json` records every script's sha256 next to its verdict.
 
 | group | what it actually tests |
 |---|---|
