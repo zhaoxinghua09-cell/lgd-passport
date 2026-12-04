@@ -1,0 +1,47 @@
+COSIGNATURE FORMS — 2026-12-05
+Host: Linux 6.6.95.bck.4-rc6-amd64; python 3.12.11
+Command: /tmp/clean39/bin/python ts_side/cosign_forms.py
+
+  log + two witnesses parse                                3 lines                        ok
+  first witness reads as v1                                tlog-cosignature/v1            ok
+  second witness reads as a note signature                 note-signature                 ok
+  v1 carries a time                                        as-of 1796428800 (+22529       ok
+  note signature carries none                              (empty)                        ok
+  note bytes padded to look like v1                        key-id-mismatch                ok
+  quorum 2 of 2, forms counted apart                       v1=1 note=1 need=2             ok
+  a witness key that is wrong does not count               v1=1 note=0 need=2             ok
+
+  What this settles: a verifier can accept both forms without pretending they say the
+  same thing. v1 answers 'as of when'; note semantics answer 'someone signed' and nothing
+  more. Quorum is reported per form so a freshness argument cannot be assembled out of
+  lines that carry no time.
+
+RESULT fails=0
+
+== the same module applied to the line the reference witness daemon actually produced
+  daemon cosignature at size 9 -> verified=True form=note-signature detail=ok
+
+Interpretation
+  The finding came first: the reference daemon signs as a note, the spec says a timestamped
+  cosignature, and I asked upstream (transparency-dev/witness#652). This is the part that does not
+  wait for an answer. A verifier has three defensible behaviours and one indefensible one:
+
+    - accept only v1: refuses every line the daemon on my disk produces, and calls it a forgery.
+    - accept only note semantics: verifies fine, then cannot say when, and a caller who assumes
+      otherwise builds a freshness claim on nothing.
+    - accept both and forget which: the indefensible one. Two different statements collapse into
+      one tick.
+    - accept both and name the form: this module.
+
+  The form is decided by the bytes, never by trust or configuration: 72-byte payload is v1, 64-byte
+  is a note signature, anything else is refused as payload-length. Padding a note signature with
+  eight zero bytes does not turn it into a v1 line — it fails as key-id-mismatch, because the key
+  id inside the payload is computed over 0x01. That case is in the self test.
+
+  Quorum is now reported per form: v1=1 note=1 need=2. A caller that needs 'as of when' can read
+  the first number; a caller that needs 'somebody outside signed' can read the sum. Neither can
+  quietly use the other's number, which is the whole point.
+
+  What has not changed: freshness is only as good as the clock of the signer, and a note signature
+  has no clock at all. Accepting both forms makes our reader compatible; it does not make the
+  daemon's output say more than it does.
