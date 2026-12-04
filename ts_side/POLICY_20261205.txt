@@ -1,0 +1,49 @@
+TRANSPARENT POLICY — 2026-12-05
+Host: Linux; python 3.12.11
+Command: /tmp/clean39/bin/python ts_side/policy.py
+
+  three policies registered                                  v1 v2 v3                 ok
+  root moves as the policy log grows                         3c2919036664             ok
+  statement names the policy that judged it                  ok                       ok
+  same statement, root from before it                        policy-not-included      ok
+  document edited under the same slot                        policy-digest-mismatch   ok
+  statement with no policy binding                           policy-absent            ok
+  in force at 1500 / 2500 / 3500                             v1 / v2 / v3             ok
+  before the first policy                                    None                     ok
+  registered but not yet effective                           v3 still in force        ok
+  first policy without bootstrap_ok                          refused                  ok
+  re-registering a policy_id                                 refused                  ok
+  wrong leaf against a real path                             rejected                 ok
+
+  Three items on the not-implemented list — policy transparency, policy in force at a
+  time, bootstrap — now have code and named refusals. 'Included' and 'in force then' are
+  kept apart, because a policy can be in the log and still be newer than the statement.
+
+  Not settled: no third party signs this policy log, and it lives in one process. A log
+  nobody audits is a promise, not a proof.
+
+RESULT fails=0
+
+Interpretation
+  RFC_CONFORMANCE_MAP listed eight transparency-service items we had not implemented. Three of them
+  are about policy, and all three are now code: policy transparency, the policy in force at a
+  given time, and bootstrap.
+
+  The distinction that mattered while writing it: 'this policy is in the log' and 'this policy
+  applied when the statement was made' are different facts, and a service that answers one while
+  implying the other is doing the thing transparency is supposed to prevent. So the statement
+  carries the policy log size at issue time, the entry index, and the digest of the document; the
+  reader checks inclusion against a root it already trusts, and separately asks the document whether
+  its effective_from is at or before the verification time. The self test exercises both failures: a
+  statement read against a root from before its policy (policy-not-included), and a policy document
+  swapped under the same slot (policy-digest-mismatch).
+
+  Bootstrap is a refusal, not a default: the first policy must declare bootstrap_ok, so a service
+  cannot quietly issue statements before it has any policy and call that normal. Re-registering a
+  policy id is refused for the same reason a log refuses to rewrite a leaf.
+
+  Still missing from the map: producing COSE receipts at scale, attestation of the enclave, and the
+  multi-TS consistency story. This file closes three of eight, and says which three.
+
+  Not settled: nobody else signs this policy log. A policy log in one process, with no auditor, is
+  a promise written down — better than a promise remembered, still not a proof.
