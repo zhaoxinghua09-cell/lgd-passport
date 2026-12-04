@@ -1,0 +1,15 @@
+{
+ "name": "tsside_go",
+ "profile": "gate",
+ "note": "Cross-implementation check. Needs a Go toolchain that can reach proxy.golang.org once; run it on the Linux box, not on this one. The Windows gate cannot honestly pass this check, so it is not in the tsside preset.",
+ "checks": [
+  {
+   "id": "tsside.go_note",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 300,
+   "cmd": "python tools/tsside_check.py go_note",
+   "expect": "GONOTE RESULT fails=0"
+  }
+ ]
+}
