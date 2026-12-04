@@ -21,6 +21,7 @@ EXPECT = {
     "checkpoint.py": "86c8bf8e6ca8b980f50d69fc16615ddc7dc9a56b40474a3beb3c7b848c58a68e",
     "witness.py": "31379def49d259102d9ccb202e5fd2bad5757e3414f70fd425e003026901b628",
     "c2sp_spec.py": "3b14fd9bb3734a3c3a197ca24448beb52a2b234d340e69fd14adac53633f17a2",
+    "multi_ts.py": "03cea449a4cf693e4ac1e528ef7f696bd834f373ecfc808a728789a429d0dbad",
     "policy.py": "3d30a3832d6f859e9820591020bb74dde689c9b09ec45849db80ef63b8ca60f7",
     "cosign_forms.py": "8707f1e0a96a48f1407245a237e8aabd1a35ef7c8f0aed90ff39c5f3cc575c38",
     "C2SP_SPEC_20261205.txt": "04a594751110b749b2192c9d716822c8ede8d6ec28d4c031a8691447949e9fc4",
@@ -57,7 +58,8 @@ def cmd_files():
 
 def cmd_selftest(which):
     script = {"issuer": "ts_issuer", "c2sp": "c2sp_spec", "cosign": "cosign_forms",
-              "policy": "policy"}.get(which, which)
+              "policy": "policy",
+              "multi_ts": "multi_ts"}.get(which, which)
     args = [sys.executable, os.path.join(DIR, script + ".py")]
     if which == "checkpoint":
         args.append(os.path.join(os.environ.get("TEMP", "/tmp"), "ts_side_aitb"))
