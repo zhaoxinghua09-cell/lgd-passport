@@ -61,3 +61,5 @@ Interpretation
   ct.googleapis.com checkpoint endpoints 503; log2025.rootcanary.net did not resolve). Until
   someone runs this against transparency-dev/witness, the claim stays 'reads the spec the way the
   spec reads itself', not 'interoperates'.
+
+Ledger: OUT-20261205-06. Gate: AITB tsside 5/5 strict at runs\20261205T002756_tsside, tsside_neg 1/1 at 20261205T002806.
