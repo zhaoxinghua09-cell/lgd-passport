@@ -22,6 +22,8 @@
    "cmd": "python tools/tsside_check.py scale", "expect": "SCALE RESULT fails=0"},
   {"id": "tsside.size", "type": "cmd", "cwd": "${AITB_DIR}", "timeout": 240,
    "cmd": "python tools/tsside_check.py size", "expect": "SIZE RESULT fails=0"},
+  {"id": "tsside.reproduce", "type": "cmd", "cwd": "${AITB_DIR}", "timeout": 420,
+   "cmd": "python tools/tsside_check.py reproduce", "expect": "REPRODUCE RESULT fails=0"},
   {"id": "tsside.issuer_or_skip", "type": "cmd", "cwd": "${AITB_DIR}", "timeout": 240,
    "cmd": "python tools/tsside_check.py issuer", "expect": "ISSUER RESULT fails=0"}
  ]
