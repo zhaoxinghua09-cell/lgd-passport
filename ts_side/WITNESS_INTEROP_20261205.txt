@@ -1,0 +1,65 @@
+WITNESS INTEROPERATION — 2026-12-05
+Host: Linux; go version go1.23.0 linux/amd64
+Implementation under test: github.com/transparency-dev/witness v0.0.0-20261202194918 (pseudo-version,
+  2026-12-02) — the daemon the public witnesses run. Unmodified, imported as a library.
+Command: cd ts_side/interop_witness && bash run.sh
+
+github.com/transparency-dev/witness — the daemon the public witnesses run
+  co-sign size 5 (first sight)                             sig=116B reported_size=0 ok
+  co-sign size 9 with our 5→9 proof                        sig=116B reported_size=0 ok
+Previous:
+aee.example/log
+9
+UGw3u3ljqzzU1tihOAbfU7sYWSwF23KALnKt3ON7+eI=
+
+— aee.example/log yD5fWGjiaXLufQrWQP9338Ez+A5LtEDbhZuWYH+/z2PkDm+vZSLLkdb2XJ8uqQyoUmAzctUuuPW8hYryFlxUbeIc4gM=
+— witness.example/w1 0oIsQ1PTTa3aUz0rlkmWvmkNnwJ7LqSk0iWV7PqM1LvvA/upkprpHiBp1K7mA6eBxgCrE23c3y9wmybNc5ddIIN4mwE=
+
+Next:
+aee.example/log
+9
+UWw3u3ljqzzU1tihOAbfU7sYWSwF23KALnKt3ON7+eI=
+
+— aee.example/log yD5fWB2oawjucAwmeLPDv+cBQuXxBgH4px6zXIUvDbP1+BALZG1+8/o+NgKv5RvjPvgG4VpfJd7GvvTrOlhWN75sgAM=
+  a different tree claimed at size 9                       refused                ok
+  size 9 with a mangled proof                              refused                ok
+
+WITNESSDAEMON RESULT fails=0
+our reader against a cosignature from github.com/transparency-dev/witness
+  both lines parse (log, then witness)                       size=9 sigs=2              ok
+  payload carries no timestamp                               64 bytes, not 72           ok
+  as a C2SP v1 checkpoint cosignature (0x04)                 key-id-mismatch            ok
+  as a classic note signature (0x01)                         ok                         ok
+  key id is the 0x01 hash, not the 0x04 hash                 d2822c43                   ok
+  size edited to 10                                          signature-invalid          ok
+
+FINDING the daemon emits note signatures (0x01, no timestamp), not tlog-cosignature/v1
+
+Interpretation
+  A witness is the only party in this ecosystem whose job is to say no. So it was worth asking one to
+  say yes. github.com/transparency-dev/witness, imported and not modified, was given our checkpoint at
+  size 5, then our checkpoint at size 9 with our 5-to-9 proof. It signed both, and it refused a
+  different tree claimed at size 9 and a proof with one node flipped. Nothing in that path was ours:
+  it verified the log signature, verified our consistency proof against its own stored view, and only
+  then co-signed.
+
+  Then its cosignature came back to our reader, and the two disagreed — informatively.
+
+  c2sp.org/tlog-cosignature v1.1.0 says a checkpoint cosignature is computed over a message that
+  begins 'cosignature/v1' and 'time <timestamp>', is signed with a key id of
+  SHA-256(name||0x0A||0x04||pub)[:4], and carries an eight-byte big-endian timestamp ahead of the
+  signature. Our witness.py implements exactly that. The daemon does not: witness.go signChkpt() calls
+  note.Signer.Sign over the checkpoint text and writes a standard note signature line — key id 0x01,
+  64-byte signature, no timestamp, no domain-separation prefix. Our reader rejected it as a v1
+  cosignature with key-id-mismatch and then verified it, correctly, as a classic note signature.
+
+  This is not a bug in either implementation so much as a seam: the spec moved to timestamped
+  cosignatures and the reference daemon, as of this pseudo-version, still emits note signatures. A
+  reader that trusts only v1 semantics would refuse every cosignature from this daemon; a reader that
+  trusts only note semantics would have no way to reason about freshness. Ours does both and says
+  which one it used, which is the only defensible position until the two agree.
+
+  What is still true: this witness ran on our machine with a key it generated in memory. It is their
+  code, but it is not a public witness, nobody else operates it, and its key is not in any policy.
+  The claim earned is 'the reference witness implementation accepts our log and co-signs it'; the
+  claim not earned is 'a stranger witnessed our log'.
