@@ -1,0 +1,49 @@
+MULTI-TS CONSISTENCY — 2026-12-05
+Host: Linux; python 3.12.11
+Command: /tmp/clean39/bin/python ts_side/multi_ts.py
+
+  three services, quorum 3                                   ok dist=3                      ok
+  quorum 4 asked, 3 distinct                                 quorum-not-met dist=3          ok
+  one service filed twice, quorum 3                          quorum-not-met dist=2          ok
+  one service logged something else                          services-disagree-on-entry     ok
+  five-leaf log, honest receipt                              ok                             ok
+  tree size inflated on a five-leaf log                      services-disagree-on-entry     ok
+  one-leaf log: inflated size still accepted                 known limit, ok                ok
+  valid signature from a stranger                            quorum-not-met rejected=unknown-ts ok
+  root disagrees with pinned checkpoint                      quorum-not-met dist=2          ok
+  a statement with no receipts                               no-receipts                    ok
+
+  Settled here: quorum over distinct keys, every receipt carrying inclusion of this exact
+  entry in the root it signs, and disagreement named as a finding instead of averaged
+  into a count.
+
+  Not settled, and not implied: distinct keys are not distinct operators. If one party runs
+  all three services, 3-of-3 says that and nothing more.
+
+RESULT fails=0
+
+What was wrong with the obvious version
+  Counting receipts is the version everyone writes first: N receipts, so N services, so K-of-N
+  satisfied. It is wrong three ways, and each of the three is now a refusal with a name.
+
+  1. N receipts are not N services. Two receipts under one key are one observer, twice. Quorum is
+     counted over distinct keys, so a service that mirrors itself gains no vote (dist=2 when three
+     receipts are filed and two share a key).
+  2. A receipt is not proof of logging. Every receipt must show this exact entry in the root it
+     signs; a service that signs a root it never put the entry into has observed nothing
+     (entry-not-in-signed-root).
+  3. Agreement is about one leaf. If two services logged different entries, both receipts verify
+     and the pair still proves nothing, so the mismatch is returned as services-disagree-on-entry
+     rather than folded into a count.
+
+A limitation, kept rather than hidden
+  On a one-leaf log the inclusion path is empty, so no tree size is authenticated: a receipt whose
+  size says 2 for a 1-leaf tree still verifies. That is the same 'tree size is not authenticated'
+  finding reported on 2026-12-04 against RFC 9942 receipts, reproduced here in the multi-TS path
+  because a quorum reader that believes the size inherits the same hole. On a five-leaf log the
+  inflation is caught. The row for the one-leaf case is in the self test on purpose.
+
+What it does not claim
+  Distinct keys are not distinct operators. If one party runs all three services, 3-of-3 says that
+  and nothing more, and this file cannot tell the difference from the inside. Independence is an
+  organisational fact, and we still have none of it: no third party has run anything of ours.
