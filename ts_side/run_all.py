@@ -29,6 +29,7 @@ CHECKS = [
     ("multi_ts",  ["multi_ts.py"], "python"),
     ("scale",     ["batch_issue.py"], "python"),
     ("size",      ["size_binding.py"], "python"),
+    ("attest",    ["attest.py"], "python"),
     ("go_note",   ["interop_go/run.sh"], "go"),
     ("go_ecosystem", ["interop_ecosystem/run.sh"], "go"),
     ("go_witness", ["interop_witness/run.sh"], "go"),

@@ -1,0 +1,36 @@
+ATTESTATION, AS A GATE THAT STAYS SHUT — 2026-12-05
+
+  Command: python ts_side/attest.py
+
+  Eleven checks, all refusals or an explicitly simulated pass:
+    simulated quote, default trust store        unknown-vendor
+    same quote, vendor accepted as simulated    attestation-simulated-not-evidence
+    quote signed, bound, measurement allowed    ok
+    same quote presented twice                  nonce-replayed
+    no bundle at all, production stance         attestation-absent
+    honest quote for a different statement      nonce-mismatch
+    fresh verifier nonce                        nonce-mismatch
+    measurement not on the allowlist            measurement-not-allowed
+    measurement edited after signing            attestation-signature-invalid
+    vendor swap                                 unknown-vendor
+
+  Why write code for the one item that cannot be done here
+    "Enclave attestation: not implemented" is a silence. A silence is indistinguishable from a claim
+    nobody tried. What can be built without a TEE is the verifier — with an empty trust store, so it
+    fails closed — plus the three refusals that stay valid whatever the quote format turns out to be:
+    absence, simulation, and a quote that is not bound to this statement and this nonce.
+
+    report_data = SHA-256(payload || nonce) is the whole binding. A genuine quote for other software,
+    or the same software yesterday, fails it; a quote replayed twice fails the nonce set.
+
+  What is still missing, and is not code
+    A vendor root (Nitro NSM / SEV-SNP), a real quote parser, and a measurement allowlist published by
+    somebody other than the party being measured. Until the third exists, an attestation claim would
+    be self-certification with extra steps.
+
+  Stance taken, in one line
+    This service does not claim confidential computing, and the file that would verify such a claim is
+    the file that refuses to.
+
+  Consequence for the conformance map
+    The item stays open. It is now open with a failing test rather than with a blank.

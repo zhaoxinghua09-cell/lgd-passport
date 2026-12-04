@@ -22,6 +22,7 @@ EXPECT = {
     "witness.py": "31379def49d259102d9ccb202e5fd2bad5757e3414f70fd425e003026901b628",
     "c2sp_spec.py": "3b14fd9bb3734a3c3a197ca24448beb52a2b234d340e69fd14adac53633f17a2",
     "batch_issue.py": "1ebaa65f67d26678f9711d57115ffc3bec00d41f680a674c1c63b3cf373125e0",
+    "attest.py": "e4d555b6c94071ba9c01032662c7f44a22f98aa42f236a0170bb9bcea410a044",
     "size_binding.py": "fb13ca34b11d2ec2802ada18279cd9c7bf1d4d8970086e67d8cceb05c77677ce",
     "multi_ts.py": "03cea449a4cf693e4ac1e528ef7f696bd834f373ecfc808a728789a429d0dbad",
     "policy.py": "3d30a3832d6f859e9820591020bb74dde689c9b09ec45849db80ef63b8ca60f7",
@@ -62,7 +63,8 @@ def cmd_selftest(which):
     script = {"issuer": "ts_issuer", "c2sp": "c2sp_spec", "cosign": "cosign_forms",
               "policy": "policy",
               "multi_ts": "multi_ts",
-              "scale": "batch_issue", "size": "size_binding"}.get(which, which)
+              "scale": "batch_issue", "size": "size_binding",
+              "attest": "attest"}.get(which, which)
     args = [sys.executable, os.path.join(DIR, script + ".py")]
     if which == "checkpoint":
         args.append(os.path.join(os.environ.get("TEMP", "/tmp"), "ts_side_aitb"))
