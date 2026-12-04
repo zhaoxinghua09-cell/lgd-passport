@@ -18,7 +18,9 @@ DIR = os.environ.get("TSSIDE_DIR", r"C:\Users\SZYL\Doubao\chats\2026-12-04\new-c
 EXPECT = {
     "ts_issuer.py": "6b382f48eebc6be926c2dc270956dba43c3e9a6a19bb1c73c782d9cc95ce16cc",
     "checkpoint.py": "86c8bf8e6ca8b980f50d69fc16615ddc7dc9a56b40474a3beb3c7b848c58a68e",
-    "witness.py": "0955ea0c68c2b912e55aa8ce17fb9575b02d06896efdd4bfb3415a58a9e96163",
+    "witness.py": "31379def49d259102d9ccb202e5fd2bad5757e3414f70fd425e003026901b628",
+    "c2sp_spec.py": "3b14fd9bb3734a3c3a197ca24448beb52a2b234d340e69fd14adac53633f17a2",
+    "C2SP_SPEC_20261205.txt": "5a642bb865357dc4140c74f306943faa0bda9590812f578a6806d0e1f4985a30",
     "TS_SIDE_20261204.txt": "cc0ad428440eafbb931f5c27d9eae4f63b57a96f0138fe4501b3db94ae5b277d",
     "CHECKPOINT_20261205.txt": "e2184d5db840fd54a175e08cb78d6b73c64aca79e2804eeaf9b7d0484b6635e7",
     "WITNESS_20261205.txt": "a9dbe0176a19442a0dd4dbcd5133bdbd65d11b2a478edc1566dd4a613bc3ecc0",
@@ -51,7 +53,7 @@ def cmd_files():
 
 
 def cmd_selftest(which):
-    script = {"issuer": "ts_issuer"}.get(which, which)
+    script = {"issuer": "ts_issuer", "c2sp": "c2sp_spec"}.get(which, which)
     args = [sys.executable, os.path.join(DIR, script + ".py")]
     if which == "checkpoint":
         args.append(os.path.join(os.environ.get("TEMP", "/tmp"), "ts_side_aitb"))
