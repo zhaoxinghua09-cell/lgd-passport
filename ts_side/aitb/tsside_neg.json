@@ -1,0 +1,10 @@
+{
+ "name": "tsside_neg",
+ "title": "签发端三件的反照：换掉一个字节，字节检查必须点名",
+ "profile": "negctl",
+ "notes": "与 tsside 同源的必红方向。把六个已发布文件复制到临时目录，在 witness.py 中间翻一个 bit，再用同一支检查器去看那份拷贝：必须输出 FILES BAD 且点名 witness.py。若仍 OK，说明检查器没有在量任何东西。这一条本来就是红的，所以单列，不混进 tsside 的通过率。",
+ "checks": [
+  {"id": "tsside_neg.byte_flip", "type": "cmd", "cwd": "${AITB_DIR}", "timeout": 120,
+   "cmd": "python tools/tsside_neg.py", "expect": "NEG OK caught=witness.py"}
+ ]
+}
