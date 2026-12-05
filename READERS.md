@@ -34,6 +34,10 @@ The record of r12 is unchanged. r13 does not make r12's false sentence true.
 | `WEXP-dev/wexp-check` #7 comment | 2026-12-04 | **answered 2026-12-04 18:29 UTC** — r12 replayed, three findings; see the row above |
 | `Laurent-Lemonnier/dps-scitt-decision-layer` #15 | 2026-12-04 | none |
 | `C2SP/C2SP` #407, `transparency-dev/witness` #652, `transparency-dev/merkle` #275 | 2026-12-05 | none |
+| `action-state-group/capsule-anchor` [#155](https://github.com/action-state-group/capsule-anchor/issues/155) | 2026-12-05 | none — reports that `/anchor/sth` cannot be verified from published material alone (12 signing inputs tried, all fail); asks for the signed byte range, and offers the r13 kit in the other direction |
+| `Assault-Consulting/Palimpsests` [#436](https://github.com/Assault-Consulting/Palimpsests/issues/436) | 2026-12-05 | none — outside reading offered to a reader who has published two per-case readings incl. OTS anchoring |
+| `diggertydog/verdict-record-test-vectors` [#6](https://github.com/diggertydog/verdict-record-test-vectors/issues/6) | 2026-12-05 | none — per-case reading offered in the record shape that repository already publishes |
+| `WEXP-dev/wexp-check` #7, comment [7432326090](https://github.com/WEXP-dev/wexp-check/pull/7#issuecomment-7432326090) | 2026-12-05 | none — r13's changes recorded against his three findings; no re-run requested |
 
 ## What would put another name in the first table
 
