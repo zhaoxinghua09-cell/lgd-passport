@@ -8,7 +8,9 @@
 它做的事：
   --stamp   生成 tsq（sha256 摘要），POST 给 DigiCert TSA，存 .tsr；
   --check   不做新的提交，只核已有 .tsr：解析、比对 messageImprint、核对 genTime、
-            用钉住的根证书验签（openssl ts -verify），并核对根证书指纹。
+            用钉住的根证书验签，并核对根证书指纹。验签有两条后端：有 openssl 用
+            `openssl ts -verify`；没有则用 rfc3161_fallback（asn1crypto + cryptography），
+            两条都不通就判红，不跳过。
 
 钉住根证书：`DigiCertTrustedRootG4.pem`，SHA-256 指纹写死在脚本里。根被换掉就判红，
 不"自动信任下载来的任何证书"。
@@ -35,6 +37,15 @@ ROOT = "DigiCertTrustedRootG4.pem"
 ROOT_FP = "552F7BDCF1A7AF9E6CE672017F4F12ABF77240C78E761AC203D1D9D20AC89988"
 DEFAULT_TSA = "http://timestamp.digicert.com"
 
+# 验签后端：有 openssl 就用它（外部可审计）；没有就走 rfc3161_fallback（asn1crypto + cryptography，
+# 同样做 messageImprint 比对、签名证书链到钉住的根、签名验签），两条路都不通过就判红，不跳过。
+HAVE_OPENSSL = shutil.which("openssl") is not None
+
+
+def _fallback():
+    import rfc3161_fallback
+    return rfc3161_fallback
+
 
 def sha256_file(p):
     h = hashlib.sha256()
@@ -53,12 +64,20 @@ def run(cmd, timeout=60):
 
 
 def root_fingerprint(pem_path):
+    if not HAVE_OPENSSL:
+        return _fallback().root_fingerprint(pem_path), 0
     rc, out = run(["openssl", "x509", "-in", pem_path, "-noout", "-fingerprint", "-sha256"])
     m = re.search(r"=([0-9A-Fa-f:]{64,})", out)
     return (m.group(1).replace(":", "").upper() if m else None), rc
 
 
 def reply_text(tsr_path):
+    if not HAVE_OPENSSL:
+        info, err = _fallback().reply(tsr_path)
+        if info is None or info.get("_err"):
+            return None, err or info.get("_err")
+        info["raw"] = "parsed by rfc3161_fallback (no openssl on PATH)"
+        return info, ""
     rc, out = run(["openssl", "ts", "-reply", "-in", tsr_path, "-text"])
     if rc != 0:
         return None, out
@@ -116,7 +135,8 @@ def check(d):
 
     digest = sha256_file(head)
     info, _ = reply_text(tsr)
-    add("R2_reply_parses", info is not None, "openssl ts -reply 可解析" if info else "应答解析失败")
+    backend = "openssl ts -reply" if HAVE_OPENSSL else "纯 Python 后端（无 openssl）"
+    add("R2_reply_parses", info is not None, "%s 可解析" % backend if info else "应答解析失败")
     if info is None:
         return res, "REFUSED"
 
@@ -128,9 +148,16 @@ def check(d):
     fp, rc = root_fingerprint(root)
     add("R6_root_pinned", fp == ROOT_FP, "根指纹=%s…" % (fp or "-")[:16])
 
-    rc, out = run(["openssl", "ts", "-verify", "-in", tsr, "-queryfile", tsq, "-CAfile", root])
-    ok_sig = rc == 0 and "Verification: OK" in out
-    add("R7_signature_verifies", ok_sig, "用钉住的根验签：%s" % ("OK" if ok_sig else "FAILED"))
+    if HAVE_OPENSSL:
+        rc, out = run(["openssl", "ts", "-verify", "-in", tsr, "-queryfile", tsq, "-CAfile", root])
+        ok_sig = rc == 0 and "Verification: OK" in out
+        note = "用钉住的根验签：%s" % ("OK" if ok_sig else "FAILED")
+    else:
+        try:
+            ok_sig, note = _fallback().verify(tsr, root)
+        except Exception as e:  # noqa: BLE001  依赖缺失时判红，不静默放过
+            ok_sig, note = False, "无 openssl 且纯 Python 后端不可用：%s" % (str(e)[:100],)
+    add("R7_signature_verifies", ok_sig, note)
     anchored = all(r["ok"] for r in res)
     return res, ("ANCHORED" if anchored else "REFUSED")
 
