@@ -46,3 +46,4 @@ A run of `interop-kit-cose-r13.zip` — locally with `run.sh` / `run.ps1`, or in
 That one reading was enough to falsify a sentence this repository had repeated for a day. A second one, from someone with no prior contact, is the only thing that would make the number mean what the table implies.
 
 If a reading disagrees, it goes in the table with the disagreement, not in a paragraph explaining why it is probably an environment problem.
+| `Laurent-Lemonnier/dps-scitt-decision-layer` [#16](https://github.com/Laurent-Lemonnier/dps-scitt-decision-layer/issues/16), comment [7474704462](https://github.com/Laurent-Lemonnier/dps-scitt-decision-layer/issues/16#issuecomment-7474704462) | 2026-12-07 | none — reciprocal offer only: the r13 kit in the thread where we answered their five Signed Statements; no review requested |
