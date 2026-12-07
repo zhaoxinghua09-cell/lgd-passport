@@ -38,6 +38,7 @@ The record of r12 is unchanged. r13 does not make r12's false sentence true.
 | `Assault-Consulting/Palimpsests` [#436](https://github.com/Assault-Consulting/Palimpsests/issues/436) | 2026-12-05 | none — outside reading offered to a reader who has published two per-case readings incl. OTS anchoring |
 | `diggertydog/verdict-record-test-vectors` [#6](https://github.com/diggertydog/verdict-record-test-vectors/issues/6) | 2026-12-05 | none — per-case reading offered in the record shape that repository already publishes |
 | `WEXP-dev/wexp-check` #7, comment [7432326090](https://github.com/WEXP-dev/wexp-check/pull/7#issuecomment-7432326090) | 2026-12-05 | none — r13's changes recorded against his three findings; no re-run requested |
+| `Laurent-Lemonnier/dps-scitt-decision-layer` [#16](https://github.com/Laurent-Lemonnier/dps-scitt-decision-layer/issues/16), comment [7474704462](https://github.com/Laurent-Lemonnier/dps-scitt-decision-layer/issues/16#issuecomment-7474704462) | 2026-12-07 | none — reciprocal offer only: the r13 kit posted in the thread where we answered their five Signed Statements; no review requested |
 
 ## What would put another name in the first table
 
@@ -46,4 +47,3 @@ A run of `interop-kit-cose-r13.zip` — locally with `run.sh` / `run.ps1`, or in
 That one reading was enough to falsify a sentence this repository had repeated for a day. A second one, from someone with no prior contact, is the only thing that would make the number mean what the table implies.
 
 If a reading disagrees, it goes in the table with the disagreement, not in a paragraph explaining why it is probably an environment problem.
-| `Laurent-Lemonnier/dps-scitt-decision-layer` [#16](https://github.com/Laurent-Lemonnier/dps-scitt-decision-layer/issues/16), comment [7474704462](https://github.com/Laurent-Lemonnier/dps-scitt-decision-layer/issues/16#issuecomment-7474704462) | 2026-12-07 | none — reciprocal offer only: the r13 kit in the thread where we answered their five Signed Statements; no review requested |
