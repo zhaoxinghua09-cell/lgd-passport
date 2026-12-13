@@ -9,7 +9,7 @@
 - **P3 签发者链**：`issue_issuer_link` + `verify_passport(issuer_chain=...)`；根须在 `trust_roots`，拒断链/未钉根/末端与签名者不符。两级，可组合。
 - **P4 逐跳 subset**：`issue_delegation(parent_scope=...)`；`verify_chain` 双向检查（声明不得超上级、本跳不得超自己声明的天花板）。
 - Node 侧逐项镜像（cnf / DID / issuer chain / parent_scope）。
-- 新增 `zc/branches/run_branches.py`：14 条精确错误码用例覆盖上述四条新分支（`BRANCHES 14/14`，**仅 Python 侧**）。
+- 新增 `zc/branches/run_branches.py`（14 条，Python）与 `run_branches_js.mjs`（7 条，Node 的 DID/cnf；parent_scope 与 issuer chain 在 Node 侧仍未覆盖）。
 - 边界：**zc 106 条不覆盖上述新分支**（回归口径）；外部复跑仍为 0；P3 仅两级。
 
 ## 2.1.0 — 2026-12-13
