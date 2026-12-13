@@ -11,15 +11,17 @@ share no code must return the same verdict for each proposition on the same bund
 
 | # | Proposition | Here | Evidence |
 |---|---|---|---|
-| P1 | the subject resolves to a DID | **missing** | no DID resolver in `src/`; `authorization` is flat |
+| P1 | the subject resolves to a DID | **have (offline)** | `subject_did` syntax + `resolve_did()` against caller-supplied documents + `verificationMethod` key binding; no network resolution by design |
 | P2 | the holder proves possession through `cnf` | **missing** | no key binding beyond the pinned issuer key |
 | P3 | the issuer chains to a trust anchor | **partial** | pinned key only; no chain |
 | P4 | delegation narrows per hop | **partial** | narrowing rules exist; no per-hop subset proof |
-| P5 | status is inside its freshness window | **missing** | status-list parsing exists, profile not wired in |
+| P5 | status is inside its freshness window | **have** | `status_tristate()` returns VALID/REVOKED/UNKNOWN with a local `max_age`; `verify_request` and `verify_chain` fail closed |
 | P6 | algorithm and encoding are fixed | **have** | EdDSA only; shortest-form CBOR enforced |
 
-The two-implementation agreement that does exist today (`selftest` 30/30, `lgd-zc` 106/106 MATCH)
-covers P6 and parts of P3/P4. It is first-party; external replication is **0**.
+The two-implementation agreement that does exist today (`selftest` 33/33, Node `negctl` 8/8,
+`zc` 106/106 MATCH) covers P6 and parts of P3/P4. **The new DID-resolution branch is not covered by
+the 106 fixtures**, so 106/106 says the old surface is unchanged, not that the new one is tested.
+It is first-party; external replication is **0**.
 
 ## Three gaps that no published standard closes for us
 
