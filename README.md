@@ -1,5 +1,20 @@
 # lgd-passport — come and break it
 
+## 2.2.0 — what the passport now states, and what it still does not
+
+Six propositions are implemented on both sides (Python + Node, no shared code): an optional
+`subject_did` resolved **offline** against caller-supplied DID documents with key binding; an
+explicit `cnf.jkt` holder key; a pinned-root **issuer chain** (two levels); per-hop delegation
+narrowing with a stated `parent_scope` checked in both directions; a **tri-state** status verdict
+(`VALID` / `REVOKED` / `UNKNOWN`) wired into both admission paths as fail-closed; and fixed
+algorithm/encoding rules.
+
+Evidence in this repository: `selftest 33/33`, Node `negctl 8/8`, `zc` 106/106 Python↔Node
+`VERDICT MATCH`, and `zc/branches` 14/14 on each side for the four new branches.
+
+Still not true: **external replication is 0**; the 106 fixtures do not cover the new branches (the
+branch runners do, first-party); the issuer chain is two levels, not arbitrary depth.
+
 > **RETRACTED 2026-12-04: the "99 suites / 4,261 vectors / 0 disagreements" reading below is withdrawn.**
 > The package ships 98 suite directories and the published runner covers 62; the only reproducible reading is **62 suites / 3,249 vectors / 1 disagreement** (a corpus contradiction between CS54 and CS55).
 > See `CORRECTION_20261204_RETRACT_99.md` and `RUN_62SPECS_20261204_v7.json`.
@@ -19,7 +34,7 @@ On 2026-12-03 the package moved on: `0.39.0` carries **99** suites, of which the
 
 ```bash
 pip install lgd-passport        # on PyPI since 2026-11-27
-lgd-passport selftest           # 30 checks; exit 1 if anything that must fail does not fail
+lgd-passport selftest           # 33 checks; exit 1 if anything that must fail does not fail
 lgd-passport demo               # one positive chain: issue → delegate → verify per request
 lgd-passport selftest --json    # machine-readable
 lgd-zc                          # 106 conformance cases, Python side + Node side, then VERDICT
@@ -82,7 +97,7 @@ No network, no vendor SDK, no issuer callback. Everything the verifier needs is 
 
 ## Numbers — and what they are not
 
-- `selftest` **30/30**, cross-implementation parity **11/11**, vector set **43/43**, error-code agreement **21/21**.
+- `selftest` **33/33**, cross-implementation parity **106/106**, branch vectors **14/14** each side, vector set **43/43**, error-code agreement **21/21**.
 - These are **first-party dry runs** on one machine. They are not third-party testing and this repo does not present them as such. If *you* run it, your receipt counts; mine does not.
 
 ## Open invitation: come and break it
@@ -115,6 +130,5 @@ docs/                  re-run instructions for a third party
 Author: Xinghua Zhao (赵兴华), independent researcher — ORCID 0009-0001-0512-1237. No affiliation, no vendor relationship, no funding tied to this work.
 
 License: Apache-2.0.
-
 
 

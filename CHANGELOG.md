@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.1 — 2026-12-13
+
+Metadata-only release: 2.2.0 shipped code that states six propositions, but its README still said
+`selftest 30/30` and nothing about the new branches. The description on PyPI is a published claim;
+a stale one is the failure this project keeps naming. No code changed.
+
 ## 2.2.0 — 2026-12-13
 
 六命题从"文字"变成"两侧可执行"，并补上 2.1.0 之后落地的四项。
