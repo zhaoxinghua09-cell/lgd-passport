@@ -2,6 +2,7 @@
 
 ## 2.2.2 (unreleased) — 2026-12-13
 
+- vectors: a `parent_scope` rewritten after signing is refused as `SIGNATURE_INVALID` (both sides, 17/17), which is what makes the declared ceiling binding rather than advisory.
 - issuer chain: a repeated signer is refused (`ISSUER_CHAIN_LOOP`); three-level chains are exercised on both sides. Branch vectors 16/16 each; `zc` still 106/106 MATCH.
 
 ## 2.2.1 — 2026-12-13

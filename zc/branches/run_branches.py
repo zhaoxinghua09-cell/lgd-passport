@@ -15,6 +15,7 @@ names the rule that changed.
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import sys
@@ -28,6 +29,16 @@ from lgd_passport import (  # noqa: E402
     Reject, issue_delegation, issue_issuer_link, issue_passport, pub_jwk,
     verify_chain, verify_passport,
 )
+
+
+def _retag(token, **changes):
+    """Re-encode the payload with a field changed, leaving the signature untouched."""
+    head, payload, sig = token.split(".")
+    body = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+    body.update(changes)
+    new = base64.urlsafe_b64encode(
+        json.dumps(body, separators=(",", ":"), sort_keys=True).encode("utf-8")).rstrip(b"=")
+    return head + "." + new.decode("ascii") + "." + sig
 
 NOW = 1000
 
@@ -85,6 +96,12 @@ def case_narrow(k_root, k_agent, k_child):
         pp, [issue_delegation(k_agent, "agent:root", "agent:child", pub_jwk(k_child.public_key()),
                               ["read", "admin"], 30, "r1", now=NOW, parent_scope=["read"])],
         ["read"], trust, now=NOW))))
+    # parent_scope is covered by the hop's signature: rewriting it after signing must be a
+    # signature failure, not a scope failure - otherwise the declared ceiling is advisory.
+    hop = issue_delegation(k_agent, "agent:root", "agent:child", pub_jwk(k_child.public_key()),
+                           ["read"], 30, "r1", now=NOW, parent_scope=["read", "pay"])
+    rows.append(("narrow-parent-scope-tampered", lambda: _code(lambda: verify_chain(
+        pp, [_retag(hop, parent_scope=["read", "pay", "admin"])], ["read"], trust, now=NOW))))
     return rows
 
 
@@ -144,6 +161,7 @@ def main() -> int:
         "cnf-ok": "OK", "cnf-mismatch": "CNF_MISMATCH", "cnf-malformed": "CNF_MALFORMED",
         "narrow-ok": "OK", "narrow-inflated": "SCOPE_ESCALATION",
         "narrow-over-ceiling": "SCOPE_ESCALATION",
+        "narrow-parent-scope-tampered": "SIGNATURE_INVALID",
         "issuer-ok": "OK", "issuer-no-chain": "ISSUER_UNTRUSTED",
         "issuer-unpinned-root": "ISSUER_CHAIN_UNTRUSTED",
         "issuer-subject-mismatch": "ISSUER_CHAIN_SUBJECT_MISMATCH",

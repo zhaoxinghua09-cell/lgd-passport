@@ -21,7 +21,7 @@ share no code must return the same verdict for each proposition on the same bund
 The two-implementation agreement that does exist today (`selftest` 33/33, Node `negctl` 8/8,
 `zc` 106/106 MATCH) covers P6 and parts of P3/P4. **The new branches (DID resolution, cnf,
 parent_scope, issuer chain) are not covered by the 106 fixtures**; `zc/branches/run_branches.py`
-and `run_branches_js.mjs` each add 16 cases (`BRANCHES 16/16`, `NODE-BRANCHES 16/16`); the issuer chain accepts three levels and refuses a repeated signer (`ISSUER_CHAIN_LOOP`). Everything
+and `run_branches_js.mjs` each add 17 cases (`BRANCHES 17/17`, `NODE-BRANCHES 17/17`); the issuer chain accepts three levels and refuses a repeated signer (`ISSUER_CHAIN_LOOP`), and rewriting a signed `parent_scope` is `SIGNATURE_INVALID` rather than a scope error. Everything
 here is first-party; external replication is **0**.
 
 ## Three gaps that no published standard closes for us

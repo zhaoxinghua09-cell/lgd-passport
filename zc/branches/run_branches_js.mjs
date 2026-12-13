@@ -47,6 +47,17 @@ add("narrow-inflated", code(() => verifyChain(rootPp,
 add("narrow-over-ceiling", code(() => verifyChain(rootPp,
   [hop(["read", "admin"], ["read"])], ["read"], trust, NOW)), "SCOPE_ESCALATION");
 
+// parent_scope is covered by the hop's signature: rewriting it must be a signature failure.
+const retag = (token, changes) => {
+  const [h, p, s] = token.split(".");
+  const body = JSON.parse(Buffer.from(p, "base64url").toString("utf8"));
+  Object.assign(body, changes);
+  return h + "." + Buffer.from(JSON.stringify(body)).toString("base64url") + "." + s;
+};
+add("narrow-parent-scope-tampered", code(() => verifyChain(rootPp,
+  [retag(hop(["read"], ["read", "pay"]), { parent_scope: ["read", "pay", "admin"] })],
+  ["read"], trust, NOW)), "SIGNATURE_INVALID");
+
 // issuer chain: pinned root authorises an intermediate issuer.
 const issuer2 = mk();
 const link = issueIssuerLink(issuer.privateKey, "k1", "iss1", issuer2.publicKey, 86400, NOW);

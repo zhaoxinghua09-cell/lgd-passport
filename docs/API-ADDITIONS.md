@@ -42,5 +42,5 @@ change what a caller can ask for. Each entry states what it proves and what it d
 - No external replication: the external-replication count is still 0.
 - The 106 `zc` fixtures do not exercise the DID/cnf/parent_scope/issuer-chain branches; they are a
   regression result. `zc/branches/run_branches.py` and `run_branches_js.mjs` each cover all four
-  with 16 exact-code cases (Python `BRANCHES 16/16`, Node `NODE-BRANCHES 16/16`), including a three-level issuer chain and a repeated-signer loop.
+  with 17 exact-code cases (Python `BRANCHES 17/17`, Node `NODE-BRANCHES 17/17`), including a three-level issuer chain, a repeated-signer loop, and a parent_scope rewritten after signing (SIGNATURE_INVALID).
 - No conformance claim against any draft, RFC or ITU-T text.
