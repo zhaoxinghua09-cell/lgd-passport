@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.2 (unreleased) — 2026-12-13
+
+- issuer chain: a repeated signer is refused (`ISSUER_CHAIN_LOOP`); three-level chains are exercised on both sides. Branch vectors 16/16 each; `zc` still 106/106 MATCH.
+
 ## 2.2.1 — 2026-12-13
 
 Metadata-only release: 2.2.0 shipped code that states six propositions, but its README still said
