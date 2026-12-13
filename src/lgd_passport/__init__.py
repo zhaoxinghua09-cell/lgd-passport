@@ -386,7 +386,7 @@ def scope_covers(parent_scopes, child_scopes) -> bool:
     return set(child_scopes).issubset(set(parent_scopes))
 
 
-def verify_chain(passport_token, chain, request_scope, trust_roots, now=None):
+def verify_chain(passport_token, chain, request_scope, trust_roots, now=None, status=None):
     """从护照根一路验到链尾，返回可执行的主体与授权。"""
     now = int(now if now is not None else time.time())
     payload = verify_passport(passport_token, trust_roots, now)
@@ -411,6 +411,7 @@ def verify_chain(passport_token, chain, request_scope, trust_roots, now=None):
 
     if not scope_covers(cur_scope, request_scope):
         raise Reject("请求越权：%s 不在 %s 内" % (request_scope, sorted(cur_scope)), "SCOPE_INSUFFICIENT")
+    require_status_valid(status)
     return {"actor": cur_id, "controller": payload["controller"]["id"],
             "granted": sorted(cur_scope), "exp": cur_exp, "root_jti": root_jti}
 

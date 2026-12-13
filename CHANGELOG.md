@@ -7,7 +7,7 @@
 - **`subject_did`（P1 的语法半）**：`issue_passport(..., subject_did=...)`，必须 `did:<method>:<id>`、无 fragment、无空白；签发与验证两端都拒；不带该字段的旧护照照常通过。**只判语法，不做解析**——true 只表示“可被解析”。
 - **撤销三态**：`status_tristate(token, trust_roots, index, now, max_age=3600)` → `VALID / REVOKED / UNKNOWN`。过期、签发方不可信、缺 `iat`、下标越界一律 UNKNOWN。TSL draft-21 没有 `max_age` 字段，上限是验证方本地策略，并回显在结果的 `max_age` 里。
 - **准入 fail-closed**：`verify_request(..., status=None)` 与 Node `verifyRequest(..., status=null)`——`None` 保持旧行为；`REVOKED` 与 `UNKNOWN` 分别以 `REVOKED` / `STATUS_UNKNOWN` 拒绝，日志可区分。
-- **实测边界**：Python `selftest` 33/33、Node `negctl` 8/8、`node --check` 通过。**本轮未重跑 `lgd-zc` 106 例**（本机未安装 `lgd_zc` 模块），106/106 的口径仍指 2.0.3，不冒充已复跑。
+- **实测边界**：Python `selftest` 33/33、Node `negctl` 8/8、`node --check` 通过；`zc/run_all.py`（源码直跑，bundled node v24）**CASE-LEVEL 106/106 agree、VERDICT MATCH**——2.1.0 的两侧一致是这次真跑出来的。
 - 兼容性：新字段可选，旧护照与旧校验器不受影响；真要做版本化，需先升记录 schema 并让旧读器显式失败。
 
 ## 2.0.3 — 2026-11-29
@@ -64,5 +64,4 @@ First public release. Everything below was previously run only on the author's m
 ## Unreleased
 
 - Nothing yet.
-
 
