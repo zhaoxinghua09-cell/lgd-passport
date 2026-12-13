@@ -120,6 +120,12 @@ function issuePassport(issuerKey, agentPub, agentId, controllerId, scopes, build
   );
 }
 
+function isDid(text) {
+  if (typeof text !== "string" || text.includes("#") || /\s/.test(text)) return false;
+  const parts = text.split(":");
+  return parts.length >= 3 && parts[0] === "did" && parts.slice(1).every(Boolean);
+}
+
 function verifyPassport(token, trust, now) {
   const head = JSON.parse(unb64u(token.split(".")[0]).toString("utf8"));
   if (!(head.kid in trust)) throw new Reject(`签发方 '${head.kid}' 不在信任根白名单`, "ISSUER_UNTRUSTED");
@@ -130,6 +136,9 @@ function verifyPassport(token, trust, now) {
   }
   if ("key_thumbprint" in body && body.key_thumbprint !== jwkThumbprint(body.agent_jwk)) {
     throw new Reject("key_thumbprint 与 agent_jwk 指纹不符", "KEY_THUMBPRINT_MISMATCH");
+  }
+  if ("subject_did" in body && !isDid(body.subject_did)) {
+    throw new Reject("subject_did 不是合法的 DID 语法（did:<method>:<id>，不得带 fragment）", "SUBJECT_DID_INVALID");
   }
   return body;
 }
@@ -238,7 +247,15 @@ function keyIndex(payload, chain) {
   return idx;
 }
 
-function verifyRequest(req, method, uri, body, trust, now, revocation = null) {
+function requireStatusValid(status) {
+  if (status === null || status === undefined) return null;
+  const st = status.status;
+  if (st === "REVOKED") throw new Reject(`撤销状态为 REVOKED（asof=${status.asof}）`, "REVOKED");
+  if (st !== "VALID") throw new Reject(`撤销状态为 UNKNOWN（${status.reason || "no reason"}）：不得当作有效`, "STATUS_UNKNOWN");
+  return "VALID";
+}
+
+function verifyRequest(req, method, uri, body, trust, now, revocation = null, status = null) {
   const si = req["Signature-Input"];
   const sg = req["Signature"];
   if (!si || !sg) throw new Reject("缺签名头", "SIGNATURE_HEADERS_MISSING");
@@ -280,6 +297,7 @@ function verifyRequest(req, method, uri, body, trust, now, revocation = null) {
   const who = verifyChain(pp, chain, ["read", "pay:booking"], trust, now);
   if (who.actor !== keyid) throw new Reject(`签名者 '${keyid}' 不是授权链末端 '${who.actor}'`, "ACTOR_MISMATCH");
   if (revocation) checkRevoked({ actor: who.actor, root_jti: payload.jti }, revocation.entries || []);
+  requireStatusValid(status);
   return { passport_jti: payload.jti, actor: who.actor, controller: who.controller, granted: who.granted, root_jti: payload.jti };
 }
 
@@ -675,4 +693,3 @@ try {
   console.error("ERROR: " + (e && e.stack ? e.stack : e));
   process.exit(3);
 }
-
