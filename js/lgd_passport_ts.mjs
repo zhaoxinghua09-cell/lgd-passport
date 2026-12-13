@@ -120,6 +120,31 @@ function issuePassport(issuerKey, agentPub, agentId, controllerId, scopes, build
   );
 }
 
+const ISSUER_CHAIN_TYP = "issuer-chain+jwt";
+
+function issueIssuerLink(rootPriv, rootKid, issuerKid, issuerPub, ttl = 86400, now = Math.floor(Date.now() / 1000)) {
+  return jwtEncode({ iss: rootKid, sub: issuerKid, jwk: issuerPub.export({ format: "jwk" }), iat: now, exp: now + ttl },
+                   rootPriv, ISSUER_CHAIN_TYP, rootKid);
+}
+
+function verifyIssuerChain(links, trust, now) {
+  if (!links || links.length === 0) throw new Reject("issuer 链为空", "ISSUER_CHAIN_EMPTY");
+  let curKid = null, curPub = null;
+  for (let i = 0; i < links.length; i++) {
+    const head = JSON.parse(unb64u(links[i].split(".")[0]).toString("utf8"));
+    if (i === 0) {
+      if (!(head.kid in trust)) throw new Reject(`issuer 链的根 '${head.kid}' 不在信任锚白名单`, "ISSUER_CHAIN_UNTRUSTED");
+      curPub = trust[head.kid];
+    } else if (head.kid !== curKid) {
+      throw new Reject(`issuer 链断：第 ${i} 环由 '${head.kid}' 签，上一环授权的是 '${curKid}'`, "ISSUER_CHAIN_BROKEN");
+    }
+    const payload = jwtDecode(links[i], ISSUER_CHAIN_TYP, curPub, now);
+    curKid = payload.sub;
+    curPub = pubFromJwk(payload.jwk);
+  }
+  return [curKid, curPub];
+}
+
 function isDid(text) {
   if (typeof text !== "string" || text.includes("#") || /\s/.test(text)) return false;
   const parts = text.split(":");
@@ -143,10 +168,17 @@ function didDocumentBindsKey(doc, thumb) {
   return false;
 }
 
-function verifyPassport(token, trust, now, didDocuments = null) {
+function verifyPassport(token, trust, now, didDocuments = null, issuerChain = null) {
   const head = JSON.parse(unb64u(token.split(".")[0]).toString("utf8"));
-  if (!(head.kid in trust)) throw new Reject(`签发方 '${head.kid}' 不在信任根白名单`, "ISSUER_UNTRUSTED");
-  const body = jwtDecode(token, PASSPORT_TYP, trust[head.kid], now);
+  let body;
+  if (issuerChain !== null && issuerChain !== undefined) {
+    const [chainKid, chainPub] = verifyIssuerChain(issuerChain, trust, now);
+    if (chainKid !== head.kid) throw new Reject(`issuer 链末端授权的是 '${chainKid}'，而护照由 '${head.kid}' 签`, "ISSUER_CHAIN_SUBJECT_MISMATCH");
+    body = jwtDecode(token, PASSPORT_TYP, chainPub, now);
+  } else {
+    if (!(head.kid in trust)) throw new Reject(`签发方 '${head.kid}' 不在信任根白名单`, "ISSUER_UNTRUSTED");
+    body = jwtDecode(token, PASSPORT_TYP, trust[head.kid], now);
+  }
   if (Number(body.exp) - Number(body.iat) > MAX_PASSPORT_TTL) throw new Reject("护照寿命超过 86400s", "PASSPORT_TTL_EXCEEDED");
   for (const f of ["sub", "agent_jwk", "controller", "build", "scope", "jti"]) {
     if (!(f in body)) throw new Reject("缺必填段：" + f, "MISSING_FIELD");
