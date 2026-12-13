@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lgd-passport"
-version = "2.1.0"
+version = "2.2.0"
 description = "Offline verifier and negative-control vector set for agent passports, delegation chains and signed requests"
 readme = "README.md"
 requires-python = ">=3.9"

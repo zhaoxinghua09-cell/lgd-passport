@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0 — 2026-12-13
+
+六命题从"文字"变成"两侧可执行"，并补上 2.1.0 之后落地的四项。
+
+- **P1 离线 DID**：`subject_did` 语法 + `verify_passport(did_documents=...)` 解析与钥匙绑定；三个独立错误码（`DID_UNRESOLVED` / `DID_DOCUMENT_MISMATCH` / `DID_KEY_NOT_BOUND`）。**不做网络解析**。
+- **P2 `cnf`**：`issue_passport(cnf=True)` 携带 RFC 7800 `cnf.jkt`；拒 `CNF_MISMATCH` / `CNF_MALFORMED`。不替代请求签名。
+- **P3 签发者链**：`issue_issuer_link` + `verify_passport(issuer_chain=...)`；根须在 `trust_roots`，拒断链/未钉根/末端与签名者不符。两级，可组合。
+- **P4 逐跳 subset**：`issue_delegation(parent_scope=...)`；`verify_chain` 双向检查（声明不得超上级、本跳不得超自己声明的天花板）。
+- Node 侧逐项镜像（cnf / DID / issuer chain / parent_scope）。
+- 边界：**zc 106 条不覆盖上述新分支**（回归口径）；外部复跑仍为 0；P3 仅两级。
+
 ## 2.1.0 — 2026-12-13
 
 三件：护照加 `subject_did` 语法校验；撤销三态 `status_tristate()`；`verify_request` 与 Node 侧对 UNKNOWN 一律 fail-closed。
@@ -64,4 +75,3 @@ First public release. Everything below was previously run only on the author's m
 ## Unreleased
 
 - Nothing yet.
-
