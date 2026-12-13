@@ -40,5 +40,7 @@ change what a caller can ask for. Each entry states what it proves and what it d
 ## What none of these establish
 
 - No external replication: the external-replication count is still 0.
-- The 106 `zc` fixtures do not exercise the DID or cnf branches; they are a regression result.
+- The 106 `zc` fixtures do not exercise the DID/cnf/parent_scope/issuer-chain branches; they are a
+  regression result. `zc/branches/run_branches.py` covers all four with 14 exact-code cases, but
+  **on the Python side only** - the Node mirror is not exercised by it.
 - No conformance claim against any draft, RFC or ITU-T text.

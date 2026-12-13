@@ -19,9 +19,10 @@ share no code must return the same verdict for each proposition on the same bund
 | P6 | algorithm and encoding are fixed | **have** | EdDSA only; shortest-form CBOR enforced |
 
 The two-implementation agreement that does exist today (`selftest` 33/33, Node `negctl` 8/8,
-`zc` 106/106 MATCH) covers P6 and parts of P3/P4. **The new DID-resolution branch is not covered by
-the 106 fixtures**, so 106/106 says the old surface is unchanged, not that the new one is tested.
-It is first-party; external replication is **0**.
+`zc` 106/106 MATCH) covers P6 and parts of P3/P4. **The new branches (DID resolution, cnf,
+parent_scope, issuer chain) are not covered by the 106 fixtures**; `zc/branches/run_branches.py`
+adds 14 cases for them on the **Python side only** (`BRANCHES 14/14`), so the Node mirror of those
+branches is still unexercised. Everything here is first-party; external replication is **0**.
 
 ## Three gaps that no published standard closes for us
 
