@@ -773,4 +773,5 @@ try {
 // file; callers that only import set LGD_NO_CLI=1 (the branch runner does).
 if (process.env.LGD_NO_CLI !== "1") cli();
 
-export { verifyPassport, jwtEncode, jwkThumbprint, PASSPORT_TYP };
+export { verifyPassport, verifyChain, issueDelegation, issueIssuerLink,
+         jwtEncode, jwkThumbprint, PASSPORT_TYP };

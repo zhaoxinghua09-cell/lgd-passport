@@ -41,7 +41,6 @@ change what a caller can ask for. Each entry states what it proves and what it d
 
 - No external replication: the external-replication count is still 0.
 - The 106 `zc` fixtures do not exercise the DID/cnf/parent_scope/issuer-chain branches; they are a
-  regression result. `zc/branches/run_branches.py` covers all four with 14 exact-code cases
-  (Python); `run_branches_js.mjs` covers **DID and cnf only** (7 cases) on the Node side -
-  `parent_scope` and the issuer chain are still unexercised there.
+  regression result. `zc/branches/run_branches.py` and `run_branches_js.mjs` each cover all four
+  with 14 exact-code cases (Python `BRANCHES 14/14`, Node `NODE-BRANCHES 14/14`).
 - No conformance claim against any draft, RFC or ITU-T text.

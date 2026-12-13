@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 process.env.LGD_NO_CLI = "1";
-const { verifyPassport, jwtEncode, jwkThumbprint, PASSPORT_TYP } =
-  await import("../../js/lgd_passport_ts.mjs");
+const { verifyPassport, verifyChain, issueDelegation, issueIssuerLink,
+        jwtEncode, jwkThumbprint, PASSPORT_TYP } = await import("../../js/lgd_passport_ts.mjs");
 
 const NOW = 1000;
 const mk = () => crypto.generateKeyPairSync("ed25519");
@@ -33,6 +33,32 @@ add("cnf-ok", code(() => { const r = verifyPassport(sign(base({ cnf: { jkt: thum
   return r.cnf && r.cnf.jkt === thumb ? "OK" : "WRONG"; }), "OK");
 add("cnf-mismatch", code(() => verifyPassport(sign(base({ cnf: { jkt: "AAA" } })), trust, NOW)), "CNF_MISMATCH");
 add("cnf-malformed", code(() => verifyPassport(sign(base({ cnf: "nope" })), trust, NOW)), "CNF_MALFORMED");
+
+// parent_scope: a hop declares the scope it narrows from; both directions are checked.
+const root = mk(), child = mk();
+const issuerKey = { privateKey: issuer.privateKey, kid: "k1" };
+const rootPp = sign(base({ sub: "agent:root", scope: ["read", "pay", "admin"], jti: "r1" }));
+const hop = (scope, parentScope) => issueDelegation(agent, "agent:root", child.publicKey,
+                                                    "agent:child", scope, 30, "r1", NOW, parentScope);
+add("narrow-ok", code(() => { const r = verifyChain(rootPp, [hop(["read"], ["read", "pay"])],
+  ["read"], trust, NOW); return r.actor === "agent:child" ? "OK" : "WRONG"; }), "OK");
+add("narrow-inflated", code(() => verifyChain(rootPp,
+  [hop(["read"], ["read", "pay", "admin", "write"])], ["read"], trust, NOW)), "SCOPE_ESCALATION");
+add("narrow-over-ceiling", code(() => verifyChain(rootPp,
+  [hop(["read", "admin"], ["read"])], ["read"], trust, NOW)), "SCOPE_ESCALATION");
+
+// issuer chain: pinned root authorises an intermediate issuer.
+const issuer2 = mk();
+const link = issueIssuerLink(issuer.privateKey, "k1", "iss1", issuer2.publicKey, 86400, NOW);
+const pp2 = jwtEncode(base({ sub: "agent:3" }), issuer2.privateKey, PASSPORT_TYP, "iss1");
+add("issuer-ok", code(() => { const r = verifyPassport(pp2, { k1: issuer.publicKey }, NOW, null, [link]);
+  return r.sub === "agent:3" ? "OK" : "WRONG"; }), "OK");
+add("issuer-no-chain", code(() => verifyPassport(pp2, { k1: issuer.publicKey }, NOW)), "ISSUER_UNTRUSTED");
+add("issuer-unpinned-root", code(() => verifyPassport(pp2, { other: issuer.publicKey }, NOW, null, [link])),
+    "ISSUER_CHAIN_UNTRUSTED");
+add("issuer-subject-mismatch", code(() => verifyPassport(pp2, { k1: issuer.publicKey }, NOW, null,
+  [issueIssuerLink(issuer.privateKey, "k1", "iss2", issuer2.publicKey, 86400, NOW)])),
+  "ISSUER_CHAIN_SUBJECT_MISMATCH");
 
 let failed = 0;
 for (const r of rows) { failed += r.ok ? 0 : 1;

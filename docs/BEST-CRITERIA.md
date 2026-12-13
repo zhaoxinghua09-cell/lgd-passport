@@ -21,8 +21,7 @@ share no code must return the same verdict for each proposition on the same bund
 The two-implementation agreement that does exist today (`selftest` 33/33, Node `negctl` 8/8,
 `zc` 106/106 MATCH) covers P6 and parts of P3/P4. **The new branches (DID resolution, cnf,
 parent_scope, issuer chain) are not covered by the 106 fixtures**; `zc/branches/run_branches.py`
-adds 14 cases (Python, `BRANCHES 14/14`) and `run_branches_js.mjs` adds 7 (Node, `NODE-BRANCHES
-7/7`, DID and cnf only - parent_scope and issuer chain are not exercised on that side). Everything
+and `run_branches_js.mjs` each add 14 cases (`BRANCHES 14/14`, `NODE-BRANCHES 14/14`). Everything
 here is first-party; external replication is **0**.
 
 ## Three gaps that no published standard closes for us
