@@ -237,6 +237,38 @@ def status_list_check(body, index):
     return 0
 
 
+STATUS_VALID, STATUS_REVOKED, STATUS_UNKNOWN = "VALID", "REVOKED", "UNKNOWN"
+
+
+def status_tristate(token, trust_roots, index, now=None, max_age=3600):
+    """Return VALID / REVOKED / UNKNOWN for one index, never collapsing the third into the first.
+
+    Offline the only honest claim is "not revoked as of T". A list older than ``max_age``, a
+    signature that does not verify, or a list that cannot be parsed all yield UNKNOWN with the
+    reason. TSL (draft-21) carries iat/exp only; there is no max_age field to read, so the bound
+    is the verifier's own policy and is reported back in ``max_age``.
+    """
+    now = int(now if now is not None else time.time())
+    try:
+        body = verify_status_list(token, trust_roots, now)
+    except Reject as exc:
+        return {"status": STATUS_UNKNOWN, "asof": now, "reason": str(exc)}
+    if "iat" in body:
+        age = now - int(body["iat"])
+        if age > int(max_age):
+            return {"status": STATUS_UNKNOWN, "asof": now, "reason": "STALE",
+                    "age": age, "max_age": int(max_age)}
+    else:
+        return {"status": STATUS_UNKNOWN, "asof": now, "reason": "NO_IAT"}
+    try:
+        v = status_list_value(body, index)
+    except Reject as exc:
+        return {"status": STATUS_UNKNOWN, "asof": now, "reason": str(exc)}
+    if v != 0:
+        return {"status": STATUS_REVOKED, "asof": now, "value": v}
+    return {"status": STATUS_VALID, "asof": now}
+
+
 def generate_status_list(issuer_priv, issuer_kid, size, invalid_indices, issued_at, ttl, bits=1):
     """只为造向量用：按位宽把若干下标置为非零，再 zlib 压缩。"""
     per = 8 // bits
