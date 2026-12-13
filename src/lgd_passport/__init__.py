@@ -255,7 +255,7 @@ def generate_status_list(issuer_priv, issuer_kid, size, invalid_indices, issued_
 
 def issue_passport(issuer_priv, issuer_kid, agent_id, agent_pub, controller_id,
                    scopes, build_digest, issuer="https://issuer.example",
-                   ttl=3600, now=None, jti=None):
+                   ttl=3600, now=None, jti=None, subject_did=None):
     """签发方签，护照里绑智能体公钥。issuer_kid 用于验证方查 trust root。
 
     传 `jti` 只为向量生成：jti 随机的话整份护照每次都不一样，向量就不成其为向量。
@@ -273,7 +273,22 @@ def issue_passport(issuer_priv, issuer_kid, agent_id, agent_pub, controller_id,
         "exp": now + ttl,
         "jti": jti or ("pp_" + secrets.token_hex(8)),
     }
+    if subject_did is not None:
+        if not is_did(subject_did):
+            raise ValueError("subject_did must be did:<method>:<id> with no fragment")
+        payload["subject_did"] = subject_did
     return jwt_encode(payload, issuer_priv, PASSPORT_TYP, issuer_kid)
+
+
+def is_did(text) -> bool:
+    """Syntax only: did:<method>:<id>, no fragment, no whitespace.
+
+    This does not resolve anything. A true is "this may be resolved", not "this resolved".
+    """
+    if not isinstance(text, str) or "#" in text or any(ch.isspace() for ch in text):
+        return False
+    parts = text.split(":")
+    return len(parts) >= 3 and parts[0] == "did" and all(parts[1:])
 
 
 def verify_passport(token, trust_roots, now=None):
@@ -291,6 +306,9 @@ def verify_passport(token, trust_roots, now=None):
     for f in ("sub", "agent_jwk", "controller", "build", "scope", "jti"):
         if f not in payload:
             raise Reject("缺必填段：%s" % f, "MISSING_FIELD")
+    if "subject_did" in payload and not is_did(payload["subject_did"]):
+        raise Reject("subject_did 不是合法的 DID 语法（did:<method>:<id>，不得带 fragment）",
+                     "SUBJECT_DID_INVALID")
     if "key_thumbprint" in payload:
         if payload["key_thumbprint"] != jwk_thumbprint(payload["agent_jwk"]):
             raise Reject("key_thumbprint 与 agent_jwk 指纹不符：标识想冒充另一把钥匙",
@@ -953,4 +971,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
-
