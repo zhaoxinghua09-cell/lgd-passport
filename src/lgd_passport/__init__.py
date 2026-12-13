@@ -365,6 +365,44 @@ def resolve_did(did, documents):
     return doc
 
 
+ISSUER_CHAIN_TYP = "issuer-chain+jwt"
+
+
+def issue_issuer_link(root_priv, root_kid, issuer_kid, issuer_pub, ttl=86400, now=None):
+    """One link of an issuer chain: the root (or an issuer it already authorised) says "this key
+    may issue passports, until T". Two levels are enough to remove the "every passport is signed
+    by a key that is also the trust anchor" assumption; longer chains compose the same way."""
+    now = int(now if now is not None else time.time())
+    payload = {"iss": root_kid, "sub": issuer_kid, "jwk": pub_jwk(issuer_pub),
+               "iat": now, "exp": now + ttl}
+    return jwt_encode(payload, root_priv, ISSUER_CHAIN_TYP, root_kid)
+
+
+def verify_issuer_chain(links, trust_roots, now=None):
+    """Resolve the key an intermediate issuer may sign passports with.
+
+    The first link must be signed by a key in trust_roots; each next link must be signed by the
+    key the previous link authorised. Returns (issuer_kid, issuer_pub).
+    """
+    now = int(now if now is not None else time.time())
+    if not links:
+        raise Reject("issuer 链为空", "ISSUER_CHAIN_EMPTY")
+    cur_kid, cur_pub = None, None
+    for i, tok in enumerate(links):
+        head = json.loads(unb64u(tok.split(".")[0]))
+        kid = head.get("kid")
+        if i == 0:
+            if kid not in trust_roots:
+                raise Reject("issuer 链的根 %r 不在信任锚白名单" % kid, "ISSUER_CHAIN_UNTRUSTED")
+            cur_pub = trust_roots[kid]
+        elif kid != cur_kid:
+            raise Reject("issuer 链断：第 %d 环由 %r 签，上一环授权的是 %r" % (i, kid, cur_kid),
+                         "ISSUER_CHAIN_BROKEN")
+        payload = jwt_decode(tok, ISSUER_CHAIN_TYP, cur_pub, now)
+        cur_kid, cur_pub = payload["sub"], jwk_to_pub(payload["jwk"])
+    return cur_kid, cur_pub
+
+
 def did_document_binds_key(document, key_thumbprint):
     """True when some verificationMethod in the document is that key.
 
@@ -378,14 +416,21 @@ def did_document_binds_key(document, key_thumbprint):
     return False
 
 
-def verify_passport(token, trust_roots, now=None, did_documents=None):
+def verify_passport(token, trust_roots, now=None, did_documents=None, issuer_chain=None):
     """离线验：只用钉住签发方公钥的 trust_roots 字典，不回连任何人。"""
     now = int(now if now is not None else time.time())
     head = json.loads(unb64u(token.split(".")[0]))
     kid = head.get("kid")
-    if kid not in trust_roots:
-        raise Reject("签发方 %r 不在信任根白名单" % kid, "ISSUER_UNTRUSTED")
-    payload = jwt_decode(token, PASSPORT_TYP, trust_roots[kid], now)
+    if issuer_chain is not None:
+        chain_kid, chain_pub = verify_issuer_chain(issuer_chain, trust_roots, now)
+        if chain_kid != kid:
+            raise Reject("issuer 链末端授权的是 %r，而护照由 %r 签" % (chain_kid, kid),
+                         "ISSUER_CHAIN_SUBJECT_MISMATCH")
+        payload = jwt_decode(token, PASSPORT_TYP, chain_pub, now)
+    else:
+        if kid not in trust_roots:
+            raise Reject("签发方 %r 不在信任根白名单" % kid, "ISSUER_UNTRUSTED")
+        payload = jwt_decode(token, PASSPORT_TYP, trust_roots[kid], now)
     if int(payload.get("exp", 0)) - int(payload.get("iat", 0)) > MAX_PASSPORT_TTL:
         raise Reject("护照寿命 %ds 超过上限 %ds（draft-le §4.2）"
                      % (int(payload["exp"]) - int(payload["iat"]), MAX_PASSPORT_TTL),
