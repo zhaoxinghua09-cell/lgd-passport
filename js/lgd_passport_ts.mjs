@@ -154,6 +154,13 @@ function verifyPassport(token, trust, now, didDocuments = null) {
   if ("key_thumbprint" in body && body.key_thumbprint !== jwkThumbprint(body.agent_jwk)) {
     throw new Reject("key_thumbprint 与 agent_jwk 指纹不符", "KEY_THUMBPRINT_MISMATCH");
   }
+  if ("cnf" in body) {
+    const cnf = body.cnf;
+    if (!cnf || typeof cnf !== "object" || !("jkt" in cnf)) {
+      throw new Reject("cnf 必须是含 jkt 的对象（RFC 7800 / RFC 7638 指纹）", "CNF_MALFORMED");
+    }
+    if (cnf.jkt !== body.key_thumbprint) throw new Reject("cnf.jkt 与护照绑定的 holder 钥匙不一致", "CNF_MISMATCH");
+  }
   if ("subject_did" in body && !isDid(body.subject_did)) {
     throw new Reject("subject_did 不是合法的 DID 语法（did:<method>:<id>，不得带 fragment）", "SUBJECT_DID_INVALID");
   }

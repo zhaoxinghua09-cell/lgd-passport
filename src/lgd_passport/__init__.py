@@ -305,7 +305,7 @@ def generate_status_list(issuer_priv, issuer_kid, size, invalid_indices, issued_
 
 def issue_passport(issuer_priv, issuer_kid, agent_id, agent_pub, controller_id,
                    scopes, build_digest, issuer="https://issuer.example",
-                   ttl=3600, now=None, jti=None, subject_did=None):
+                   ttl=3600, now=None, jti=None, subject_did=None, cnf=False):
     """签发方签，护照里绑智能体公钥。issuer_kid 用于验证方查 trust root。
 
     传 `jti` 只为向量生成：jti 随机的话整份护照每次都不一样，向量就不成其为向量。
@@ -327,6 +327,10 @@ def issue_passport(issuer_priv, issuer_kid, agent_id, agent_pub, controller_id,
         if not is_did(subject_did):
             raise ValueError("subject_did must be did:<method>:<id> with no fragment")
         payload["subject_did"] = subject_did
+    if cnf:
+        # RFC 7800 confirms/key-binding member, carried explicitly so a relying party does not
+        # have to infer the holder key from agent_jwk. jkt is the RFC 7638 thumbprint.
+        payload["cnf"] = {"jkt": payload["key_thumbprint"]}
     return jwt_encode(payload, issuer_priv, PASSPORT_TYP, issuer_kid)
 
 
@@ -402,6 +406,12 @@ def verify_passport(token, trust_roots, now=None, did_documents=None):
         if payload["key_thumbprint"] != jwk_thumbprint(payload["agent_jwk"]):
             raise Reject("key_thumbprint 与 agent_jwk 指纹不符：标识想冒充另一把钥匙",
                          "KEY_THUMBPRINT_MISMATCH")
+    if "cnf" in payload:
+        cnf = payload["cnf"]
+        if not isinstance(cnf, dict) or "jkt" not in cnf:
+            raise Reject("cnf 必须是含 jkt 的对象（RFC 7800 / RFC 7638 指纹）", "CNF_MALFORMED")
+        if cnf["jkt"] != payload["key_thumbprint"]:
+            raise Reject("cnf.jkt 与护照绑定的 holder 钥匙不一致", "CNF_MISMATCH")
     return payload
 
 
