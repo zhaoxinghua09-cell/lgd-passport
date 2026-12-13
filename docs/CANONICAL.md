@@ -42,3 +42,13 @@ dae0334 review_gates: add corpus_clock_check (own CBOR codec, 6 selftest cases)
 - It does not claim the fork's work is correct; only that it exists and must not be dropped.
 - It does not claim the two repositories agree today. They do not: this one is at 2.1.0, the fork
   is at `dbdf36e`.
+
+## Status, 2026-12-13
+
+- The five commits were cherry-picked onto this line and landed as `db45375`; `selftest` 33/33 and
+  `zc` CASE-LEVEL 106/106 still pass after the replay.
+- **Pushing the result back to the fork failed with `permission denied`**: the ssh key available
+  here is not authorised for the `LGD-Eval` account. Nothing was force-pushed, so the fork's
+  history is unchanged and its five commits remain at `dbdf36e`.
+- Convergence therefore needs one of: the eval account's credential, or the fork owner resetting
+  `LGD-Eval/lgd-passport` to this head. Until then, "two copies agree" is false and is not claimed.
