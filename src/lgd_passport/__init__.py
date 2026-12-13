@@ -269,6 +269,24 @@ def status_tristate(token, trust_roots, index, now=None, max_age=3600):
     return {"status": STATUS_VALID, "asof": now}
 
 
+def require_status_valid(status):
+    """Fail closed on anything that is not an established VALID.
+
+    A caller that verified no status at all passes ``None`` and keeps the old behaviour; a caller
+    that did verify one must not treat UNKNOWN as VALID - that is the single most common security
+    lie in status handling. REVOKED and UNKNOWN carry different codes so a log can tell them apart.
+    """
+    if status is None:
+        return None
+    st = status.get("status") if isinstance(status, dict) else None
+    if st == STATUS_REVOKED:
+        raise Reject("撤销状态为 REVOKED（asof=%s）" % status.get("asof"), "REVOKED")
+    if st != STATUS_VALID:
+        raise Reject("撤销状态为 UNKNOWN（%s）：不得当作有效" % status.get("reason", "no reason"),
+                     "STATUS_UNKNOWN")
+    return STATUS_VALID
+
+
 def generate_status_list(issuer_priv, issuer_kid, size, invalid_indices, issued_at, ttl, bits=1):
     """只为造向量用：按位宽把若干下标置为非零，再 zlib 压缩。"""
     per = 8 // bits
@@ -527,7 +545,7 @@ def sign_request(priv, agent_id, passport_token, chain, method, uri, body, now=N
     }
 
 
-def verify_request(req, method, uri, body, trust_roots, now=None, revocation=None):
+def verify_request(req, method, uri, body, trust_roots, now=None, revocation=None, status=None):
     """RP 侧完全离线判：不需要发行方在线，只需要钉住的签发方公钥。
 
     `revocation` 传一份清单（须由调用方先 verify_revocation_list 判过新鲜度），
@@ -592,6 +610,7 @@ def verify_request(req, method, uri, body, trust_roots, now=None, revocation=Non
     if revocation is not None:
         check_revoked({"actor": who["actor"], "root_jti": who["root_jti"]},
                       revocation.get("entries", []))
+    require_status_valid(status)
     return {"passport_jti": payload["jti"], "actor": who["actor"],
             "controller": who["controller"], "granted": who["granted"]}
 
