@@ -130,8 +130,11 @@ function issueIssuerLink(rootPriv, rootKid, issuerKid, issuerPub, ttl = 86400, n
 function verifyIssuerChain(links, trust, now) {
   if (!links || links.length === 0) throw new Reject("issuer 链为空", "ISSUER_CHAIN_EMPTY");
   let curKid = null, curPub = null;
+  const seen = new Set();
   for (let i = 0; i < links.length; i++) {
     const head = JSON.parse(unb64u(links[i].split(".")[0]).toString("utf8"));
+    if (seen.has(head.kid)) throw new Reject(`issuer 链出现重复签发者 '${head.kid}'（环）`, "ISSUER_CHAIN_LOOP");
+    seen.add(head.kid);
     if (i === 0) {
       if (!(head.kid in trust)) throw new Reject(`issuer 链的根 '${head.kid}' 不在信任锚白名单`, "ISSUER_CHAIN_UNTRUSTED");
       curPub = trust[head.kid];

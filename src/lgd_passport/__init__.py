@@ -388,9 +388,15 @@ def verify_issuer_chain(links, trust_roots, now=None):
     if not links:
         raise Reject("issuer 链为空", "ISSUER_CHAIN_EMPTY")
     cur_kid, cur_pub = None, None
+    seen = set()
     for i, tok in enumerate(links):
         head = json.loads(unb64u(tok.split(".")[0]))
         kid = head.get("kid")
+        if kid in seen:
+            # A link may not authorise a key that already appeared: that is how a two-link chain
+            # becomes an unbounded one while still passing every per-hop check.
+            raise Reject("issuer 链出现重复签发者 %r（环）" % kid, "ISSUER_CHAIN_LOOP")
+        seen.add(kid)
         if i == 0:
             if kid not in trust_roots:
                 raise Reject("issuer 链的根 %r 不在信任锚白名单" % kid, "ISSUER_CHAIN_UNTRUSTED")

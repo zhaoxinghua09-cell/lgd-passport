@@ -60,6 +60,16 @@ add("issuer-subject-mismatch", code(() => verifyPassport(pp2, { k1: issuer.publi
   [issueIssuerLink(issuer.privateKey, "k1", "iss2", issuer2.publicKey, 86400, NOW)])),
   "ISSUER_CHAIN_SUBJECT_MISMATCH");
 
+// three levels: k1 -> iss1 -> iss2, passport signed by iss2
+const issuer3 = mk();
+const link2 = issueIssuerLink(issuer2.privateKey, "iss1", "iss2", issuer3.publicKey, 86400, NOW);
+const pp3 = jwtEncode(base({ sub: "agent:4" }), issuer3.privateKey, PASSPORT_TYP, "iss2");
+add("issuer-3-level", code(() => { const r = verifyPassport(pp3, { k1: issuer.publicKey }, NOW, null,
+  [link, link2]); return r.sub === "agent:4" ? "OK" : "WRONG"; }), "OK");
+const loopLink = issueIssuerLink(issuer2.privateKey, "iss1", "iss1", issuer2.publicKey, 86400, NOW);
+add("issuer-loop", code(() => verifyPassport(pp3, { k1: issuer.publicKey }, NOW, null,
+  [link, loopLink, loopLink])), "ISSUER_CHAIN_LOOP");
+
 let failed = 0;
 for (const r of rows) { failed += r.ok ? 0 : 1;
   console.log((r.ok ? "ok   " : "FAIL ") + r.id.padEnd(22) + r.got + "  expect=" + r.expect); }

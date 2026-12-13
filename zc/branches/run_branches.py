@@ -33,7 +33,7 @@ NOW = 1000
 
 
 def _keys():
-    return [Ed25519PrivateKey.generate() for _ in range(4)]
+    return [Ed25519PrivateKey.generate() for _ in range(5)]
 
 
 def case_did(k_root, k_agent):
@@ -88,7 +88,7 @@ def case_narrow(k_root, k_agent, k_child):
     return rows
 
 
-def case_issuer(k_root, k_issuer, k_agent):
+def case_issuer(k_root, k_issuer, k_agent, k_issuer2):
     trust = {"root": k_root.public_key()}
     link = issue_issuer_link(k_root, "root", "iss1", k_issuer.public_key(), now=NOW)
     pp = issue_passport(k_issuer, "iss1", "agent:3", k_agent.public_key(), "ctrl",
@@ -101,6 +101,16 @@ def case_issuer(k_root, k_issuer, k_agent):
     wrong = issue_issuer_link(k_root, "root", "iss2", k_issuer.public_key(), now=NOW)
     rows.append(("issuer-subject-mismatch", lambda: _code(lambda: verify_passport(
         pp, trust, now=NOW, issuer_chain=[wrong]))))
+    # three levels: root -> iss1 -> iss2, passport signed by iss2
+    l2 = issue_issuer_link(k_issuer, "iss1", "iss2", k_issuer2.public_key(), now=NOW)
+    pp3 = issue_passport(k_issuer2, "iss2", "agent:4", k_agent.public_key(), "ctrl",
+                         ["read"], "sha256:a", now=NOW, ttl=60, jti="i3")
+    rows.append(("issuer-3-level", lambda: "OK" if verify_passport(
+        pp3, trust, now=NOW, issuer_chain=[link, l2])["sub"] == "agent:4" else "WRONG"))
+    # a repeated signer is a loop, not a longer chain
+    loop = issue_issuer_link(k_issuer, "iss1", "iss1", k_issuer.public_key(), now=NOW)
+    rows.append(("issuer-loop", lambda: _code(lambda: verify_passport(
+        pp3, trust, now=NOW, issuer_chain=[link, loop, loop]))))
     return rows
 
 
@@ -121,12 +131,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", dest="json_out")
     a = ap.parse_args()
-    k_root, k_agent, k_child, k_issuer = _keys()
+    k_root, k_agent, k_child, k_issuer, k_issuer2 = _keys()
     suites = {
         "did": case_did(k_root, k_agent),
         "cnf": case_cnf(k_root, k_agent),
         "narrow": case_narrow(k_root, k_agent, k_child),
-        "issuer": case_issuer(k_root, k_issuer, k_agent),
+        "issuer": case_issuer(k_root, k_issuer, k_agent, k_issuer2),
     }
     expect = {
         "did-ok": "OK", "did-unresolved": "DID_UNRESOLVED",
@@ -137,6 +147,8 @@ def main() -> int:
         "issuer-ok": "OK", "issuer-no-chain": "ISSUER_UNTRUSTED",
         "issuer-unpinned-root": "ISSUER_CHAIN_UNTRUSTED",
         "issuer-subject-mismatch": "ISSUER_CHAIN_SUBJECT_MISMATCH",
+        "issuer-3-level": "OK",
+        "issuer-loop": "ISSUER_CHAIN_LOOP",
     }
     rows, failed = [], 0
     for name, cases in suites.items():
