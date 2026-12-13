@@ -126,7 +126,24 @@ function isDid(text) {
   return parts.length >= 3 && parts[0] === "did" && parts.slice(1).every(Boolean);
 }
 
-function verifyPassport(token, trust, now) {
+function resolveDid(did, documents) {
+  if (!isDid(did)) throw new Reject("subject_did 不是合法的 DID 语法（did:<method>:<id>，不得带 fragment）", "SUBJECT_DID_INVALID");
+  if (!documents || typeof documents !== "object" || !(did in documents)) {
+    throw new Reject(`没有 '${did}' 的可信 DID 文档：离线解析只认调用方提供的文档`, "DID_UNRESOLVED");
+  }
+  const doc = documents[did];
+  if (!doc || doc.id !== did) throw new Reject("DID 文档的 id 与请求的 DID 不一致", "DID_DOCUMENT_MISMATCH");
+  return doc;
+}
+
+function didDocumentBindsKey(doc, thumb) {
+  for (const vm of doc.verificationMethod || []) {
+    if (vm && vm.publicKeyJwk && jwkThumbprint(vm.publicKeyJwk) === thumb) return true;
+  }
+  return false;
+}
+
+function verifyPassport(token, trust, now, didDocuments = null) {
   const head = JSON.parse(unb64u(token.split(".")[0]).toString("utf8"));
   if (!(head.kid in trust)) throw new Reject(`签发方 '${head.kid}' 不在信任根白名单`, "ISSUER_UNTRUSTED");
   const body = jwtDecode(token, PASSPORT_TYP, trust[head.kid], now);
@@ -139,6 +156,13 @@ function verifyPassport(token, trust, now) {
   }
   if ("subject_did" in body && !isDid(body.subject_did)) {
     throw new Reject("subject_did 不是合法的 DID 语法（did:<method>:<id>，不得带 fragment）", "SUBJECT_DID_INVALID");
+  }
+  if ("subject_did" in body && didDocuments !== null && didDocuments !== undefined) {
+    const doc = resolveDid(body.subject_did, didDocuments);
+    const thumb = body.key_thumbprint || jwkThumbprint(body.agent_jwk);
+    if (!didDocumentBindsKey(doc, thumb)) {
+      throw new Reject("DID 文档没有绑定护照里的 agent 钥匙（key_thumbprint 不在任何 verificationMethod 中）", "DID_KEY_NOT_BOUND");
+    }
   }
   return body;
 }
