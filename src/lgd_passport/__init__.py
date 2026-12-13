@@ -416,7 +416,7 @@ def verify_passport(token, trust_roots, now=None, did_documents=None):
 
 
 def issue_delegation(parent_priv, parent_id, child_id, child_jwk, scopes,
-                     ttl, root_jti, now=None):
+                     ttl, root_jti, now=None, parent_scope=None):
     now = int(now if now is not None else time.time())
     payload = {
         "iss": parent_id,
@@ -427,6 +427,10 @@ def issue_delegation(parent_priv, parent_id, child_id, child_jwk, scopes,
         "iat": now,
         "exp": now + ttl,
     }
+    if parent_scope is not None:
+        # The parent states the scope it delegates *from*, so the narrowing rule can be checked
+        # against the parent's own claim rather than only against the running upper bound.
+        payload["parent_scope"] = list(parent_scope)
     return jwt_encode(payload, parent_priv, DELEGATION_TYP, parent_id)
 
 
@@ -452,6 +456,16 @@ def verify_chain(passport_token, chain, request_scope, trust_roots, now=None, st
             raise Reject("root_jti 指错根", "CHAIN_ROOT_MISMATCH")
         if not scope_covers(cur_scope, hop["scope"]):
             raise Reject("扩权：%s 超出 %s" % (hop["scope"], sorted(cur_scope)), "SCOPE_ESCALATION")
+        if "parent_scope" in hop:
+            # A stated parent_scope must itself be within the parent's grant, and the hop's
+            # scope must be within the parent_scope it declares. Two checks, two failure modes:
+            # an inflated declaration, and a child wider than its own declared ceiling.
+            if not scope_covers(cur_scope, hop["parent_scope"]):
+                raise Reject("声明的 parent_scope %s 超出上级授予 %s"
+                             % (hop["parent_scope"], sorted(cur_scope)), "SCOPE_ESCALATION")
+            if not scope_covers(hop["parent_scope"], hop["scope"]):
+                raise Reject("本跳 scope %s 超出自己声明的 parent_scope %s"
+                             % (hop["scope"], hop["parent_scope"]), "SCOPE_ESCALATION")
         if int(hop["exp"]) > cur_exp:
             raise Reject("委派期超过上级：%s > %s" % (hop["exp"], cur_exp), "DELEGATION_EXP_BEYOND_PARENT")
         cur_id, cur_exp = hop["sub"], int(hop["exp"])
