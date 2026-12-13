@@ -341,7 +341,40 @@ def is_did(text) -> bool:
     return len(parts) >= 3 and parts[0] == "did" and all(parts[1:])
 
 
-def verify_passport(token, trust_roots, now=None):
+def resolve_did(did, documents):
+    """Resolve a DID against caller-supplied documents. Offline by construction.
+
+    This is not a universal resolver: the caller brings the documents it trusts, and this
+    function refuses anything that cannot be settled from them. A document whose id is not the
+    DID, a DID with no document, and a malformed DID each get a different code, because "wrong
+    document" and "no document" are different failures to whoever has to fix it.
+    """
+    if not is_did(did):
+        raise Reject("subject_did 不是合法的 DID 语法（did:<method>:<id>，不得带 fragment）",
+                     "SUBJECT_DID_INVALID")
+    if not isinstance(documents, dict) or did not in documents:
+        raise Reject("没有 %r 的可信 DID 文档：离线解析只认调用方提供的文档" % did,
+                     "DID_UNRESOLVED")
+    doc = documents[did]
+    if not isinstance(doc, dict) or doc.get("id") != did:
+        raise Reject("DID 文档的 id 与请求的 DID 不一致", "DID_DOCUMENT_MISMATCH")
+    return doc
+
+
+def did_document_binds_key(document, key_thumbprint):
+    """True when some verificationMethod in the document is that key.
+
+    The document is trusted only as far as the caller trusts it; this checks the binding the
+    passport already asserts (`key_thumbprint`), not that the document is authoritative.
+    """
+    for vm in document.get("verificationMethod") or []:
+        jwk = vm.get("publicKeyJwk") if isinstance(vm, dict) else None
+        if isinstance(jwk, dict) and jwk_thumbprint(jwk) == key_thumbprint:
+            return True
+    return False
+
+
+def verify_passport(token, trust_roots, now=None, did_documents=None):
     """离线验：只用钉住签发方公钥的 trust_roots 字典，不回连任何人。"""
     now = int(now if now is not None else time.time())
     head = json.loads(unb64u(token.split(".")[0]))
@@ -359,6 +392,12 @@ def verify_passport(token, trust_roots, now=None):
     if "subject_did" in payload and not is_did(payload["subject_did"]):
         raise Reject("subject_did 不是合法的 DID 语法（did:<method>:<id>，不得带 fragment）",
                      "SUBJECT_DID_INVALID")
+    if "subject_did" in payload and did_documents is not None:
+        doc = resolve_did(payload["subject_did"], did_documents)
+        thumb = payload.get("key_thumbprint") or jwk_thumbprint(payload["agent_jwk"])
+        if not did_document_binds_key(doc, thumb):
+            raise Reject("DID 文档没有绑定护照里的 agent 钥匙（key_thumbprint 不在任何 "
+                         "verificationMethod 中）", "DID_KEY_NOT_BOUND")
     if "key_thumbprint" in payload:
         if payload["key_thumbprint"] != jwk_thumbprint(payload["agent_jwk"]):
             raise Reject("key_thumbprint 与 agent_jwk 指纹不符：标识想冒充另一把钥匙",
