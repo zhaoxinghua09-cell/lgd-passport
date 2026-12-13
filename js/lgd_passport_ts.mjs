@@ -174,7 +174,7 @@ function verifyPassport(token, trust, now, didDocuments = null) {
   return body;
 }
 
-function issueDelegation(parentKey, parentId, childPub, childId, scopes, ttl, rootJti, now) {
+function issueDelegation(parentKey, parentId, childPub, childId, scopes, ttl, rootJti, now, parentScope = null) {
   return jwtEncode(
     {
       iss: parentId,
@@ -184,6 +184,7 @@ function issueDelegation(parentKey, parentId, childPub, childId, scopes, ttl, ro
       root_jti: rootJti,
       iat: now,
       exp: now + ttl,
+      ...(parentScope ? { parent_scope: [...parentScope] } : {}),
     },
     parentKey.privateKey,
     DELEGATION_TYP,
@@ -204,6 +205,14 @@ function verifyChain(passportToken, chain, requestScope, trust, now) {
     if (hop.iss !== curId) throw new Reject(`委派链断：'${hop.iss}' 不是 '${curId}' 签的`, "CHAIN_BROKEN");
     if (hop.root_jti !== payload.jti) throw new Reject("root_jti 指错根", "CHAIN_ROOT_MISMATCH");
     if (!covers(curScope, hop.scope)) throw new Reject("扩权：" + JSON.stringify(hop.scope) + " 超出 " + JSON.stringify(curScope), "SCOPE_ESCALATION");
+    if ("parent_scope" in hop) {
+      if (!covers(curScope, hop.parent_scope)) {
+        throw new Reject("声明的 parent_scope " + JSON.stringify(hop.parent_scope) + " 超出上级授予 " + JSON.stringify(curScope), "SCOPE_ESCALATION");
+      }
+      if (!covers(hop.parent_scope, hop.scope)) {
+        throw new Reject("本跳 scope " + JSON.stringify(hop.scope) + " 超出自己声明的 parent_scope " + JSON.stringify(hop.parent_scope), "SCOPE_ESCALATION");
+      }
+    }
     if (Number(hop.exp) > curExp) throw new Reject("委派期超过上级", "DELEGATION_EXP_BEYOND_PARENT");
     curId = hop.sub;
     curPub = pubFromJwk(hop.child_jwk);
