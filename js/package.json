@@ -1,6 +1,6 @@
 {
   "name": "lgd-passport",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "Independent Node implementation of an offline agent-passport verifier — the second implementation behind lgd-passport's cross-check numbers",
   "license": "Apache-2.0",
   "type": "module",
@@ -28,7 +28,6 @@
   },
   "author": "Xinghua Zhao (赵兴华)"
 }
-
 
 
 
