@@ -719,6 +719,7 @@ function resign(w, paramsText, comps, key) {
   return verifyRequest(req, w.method, w.uri, w.body, w.trust, w.now);
 }
 
+function cli() {
 const cmd = process.argv[2] || "demo";
 
 try {
@@ -765,3 +766,11 @@ try {
   console.error("ERROR: " + (e && e.stack ? e.stack : e));
   process.exit(3);
 }
+
+}
+
+// Importing this module must not run the demo. Callers that want the CLI get it by running the
+// file; callers that only import set LGD_NO_CLI=1 (the branch runner does).
+if (process.env.LGD_NO_CLI !== "1") cli();
+
+export { verifyPassport, jwtEncode, jwkThumbprint, PASSPORT_TYP };
